@@ -1,0 +1,1373 @@
+\pdfgentounicode=1
+\input{glyphtounicode}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,booktabs}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\sx}{\sigma^x}
+\newcommand{\sz}{\sigma^z}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\hd}{\mathsf{h}}
+\newcommand{\cz}{\mathsf{c}}
+\newcommand{\aT}{\alpha_T}
+
+\hypersetup{pdftitle={Infinite Stabilizer States, Clifford Automorphisms and the C*-Diagonal of the Toric Code},pdfauthor={Yitzchak Shmalo}}
+
+\title{Infinite Stabilizer States, Clifford Automorphisms and the $C^*$-Diagonal of the Toric Code}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every stabilizer state on countably many qubits is the graph state of a locally finite graph, up to a
+Clifford operation on each qubit, and that every Clifford automorphism of the CAR algebra is a composition of at most ten
+layers of commuting controlled-$Z$ gates, of possibly unbounded range, and eleven layers of one-qubit Clifford
+operations. This answers the first two open questions in Cleve's lecture notes on infinite stabilizer states. The toric
+code on the plane is an explicit example. Polo Ojito and Prodan proved that its star and face operators generate a
+$C^*$-diagonal equivalent to the canonical one, and wrote that finding the explicit equivalence remains an open problem. We
+write one down for every spanning tree of the square lattice in which the removal of any edge leaves a finite component.
+The construction works on every infinite, connected, locally finite graph with one end, and only on those. On the lattice
+no automorphism that implements the equivalence has bounded range, even approximately, or commutes with the
+translations.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 46L40, 81P73; Secondary 05C63, 15A23, 46L55.
+
+\noindent\textit{Keywords.} Stabilizer state, graph state, Clifford automorphism, CAR algebra, toric code,
+$C^*$-diagonal, spanning tree.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{Strings, stabilizer states and layers}
+
+\leavevmode\phantomsection\label{def:algebra}Let $E$ be a countably infinite set and place a qubit at every $e\in E$. For a finite set
+$F\subset E$ let $\cA_F=\bigotimes_{e\in F}M_2(\mathbb{C})$, and let $\cA$ be the $C^*$-algebra obtained by completing
+$\bigcup_F\cA_F$ in norm. It is a copy of the UHF algebra $M_{2^\infty}$, also called the CAR algebra. Write $\sx_e$ and
+$\sz_e$ for the Pauli matrices at $e$. \phantomsection\label{def:XZ}For finite $K,L\subset E$ put $X_K=\prod_{e\in K}\sx_e$ and
+$Z_L=\prod_{e\in L}\sz_e$. \phantomsection\label{def:string}A \emph{Pauli string} is an element $P=X_KZ_L$. Its
+\emph{entry} $P(e)$ at $e$ is its factor at $e$, one of $1,\sx_e,\sz_e,\sx_e\sz_e$. Two strings commute or
+anticommute. The algebra
+\begin{equation}\label{eq:D}
+ \cD\ =\ C^*\bigl(\sz_e:\ e\in E\bigr)
+\end{equation}
+is the \emph{canonical diagonal} of $\cA$.
+
+\leavevmode\phantomsection\label{def:maxcomm}A set $\mathcal S$ of strings is a \emph{maximal commuting set} if its elements commute with each
+other and every string that commutes with all of them belongs to $\mathcal S$. The product of two elements of $\mathcal S$ is then an
+element of $\mathcal S$ up to sign. We say that some elements \emph{generate} $\mathcal S$ if every element of $\mathcal S$ is a scalar multiple of
+a finite product of them.
+\phantomsection\label{def:stab}A \emph{stabilizer state} is a state $\omega$ of $\cA$ for which there is a maximal commuting set $\mathcal S$ such that $|\omega(P)|=1$
+for all $P\in\mathcal S$. For a string $P\notin\mathcal S$ some $Q\in\mathcal S$ anticommutes with $P$, and then $\omega(P)=0$ by the argument for \eqref{eq:char} below. So these are the
+states that Cleve~\cite[page~4]{Cle24} attaches to maximal commuting subgroups of the Pauli group that do not contain $-1$.
+
+\leavevmode\phantomsection\label{def:clifford}An automorphism of $\cA$ (always a $*$-automorphism) is a \emph{Clifford automorphism} if it maps every string to a scalar
+multiple of a string. It then permutes the strings up to scalars (\cref{lem:cliff}), and this is the
+definition of Clifford operations in \cite[page~9]{Cle24}. We use two kinds of them.
+\begin{itemize}
+\item \phantomsection\label{def:local}A Clifford automorphism $\kappa$ is \emph{qubit-local} if $\kappa(\cA_{\{e\}})=\cA_{\{e\}}$ for every $e\in E$. It is an infinite tensor product
+of one-qubit Clifford operations. For $J\subset E$ let $\hd_J$ be the one that exchanges $\sx_e$ and $\sz_e$ for $e\in J$ and
+fixes them for $e\notin J$, that is, a Hadamard gate on every qubit of $J$.
+\item \phantomsection\label{def:gates}Let $\Gamma$ be a locally finite graph with vertex set $E$, that is, every $e\in E$ has a finite set $\Gamma(e)$ of
+neighbours; loops and multiple edges are not allowed. The \emph{graph layer} of $\Gamma$ is the automorphism $\cz_\Gamma$ with
+\begin{equation}\label{eq:cz}
+ \cz_\Gamma(\sz_e)=\sz_e,\qquad \cz_\Gamma(\sx_e)=\sx_e\,Z_{\Gamma(e)}\qquad(e\in E).
+\end{equation}
+It is the joint effect of a controlled-$Z$ gate for every edge of $\Gamma$. These gates commute. The numbers of neighbours need not be bounded.
+\end{itemize}
+\phantomsection\label{def:graphstate}The \emph{graph state} $\omega_\Gamma$ is the unique state with $\omega_\Gamma(\sx_eZ_{\Gamma(e)})=1$ for all $e\in E$. It exists
+because $\cz_\Gamma\circ\hd_E$ is an automorphism that maps every $\sz_e$ to $\sx_eZ_{\Gamma(e)}$, and it is unique by \cref{lem:D}.
+
+\subsection*{The two general theorems}
+
+\begin{theorem}\label{thm:graph}
+Let $\mathcal S$ be a maximal commuting set of Pauli strings. There are a locally finite graph $\Gamma$ with vertex set $E$ and a
+qubit-local Clifford automorphism $\kappa$ such that the elements $\kappa(\sx_eZ_{\Gamma(e)})$, $e\in E$, are strings in $\mathcal S$ up to scalars and
+generate $\mathcal S$. The Clifford automorphism $\kappa\circ\cz_\Gamma\circ\hd_E$ maps $\cD$ onto $C^*(\mathcal S)$.
+
+\leavevmode\phantomsection\label{def:Nset}If $\mathcal S$ is generated by strings of the form $X_K$ and strings of the form $Z_L$, one can take $\kappa=\hd_N$ for a set $N\subset E$, and every edge of
+$\Gamma$ joins an element of $N$ to an element of $E\setminus N$.
+\end{theorem}
+
+\begin{corollary}\label{cor:state}
+For every stabilizer state $\omega$ of $\cA$ there are a locally finite graph $\Gamma$ with vertex set $E$ and a qubit-local Clifford
+automorphism $\kappa$ with $\omega\circ\kappa=\omega_\Gamma$.
+\end{corollary}
+
+In particular every stabilizer state is pure, since it is the image of a pure product state under an automorphism.
+
+\begin{theorem}\label{thm:clifford}
+Every Clifford automorphism $\gamma$ of $\cA$ can be written as
+\begin{equation}\label{eq:layers}
+ \gamma\ =\ \kappa_0\circ\cz_{\Gamma_1}\circ\kappa_1\circ\cz_{\Gamma_2}\circ\cdots\circ\cz_{\Gamma_{10}}\circ\kappa_{10}
+\end{equation}
+\phantomsection\label{def:kG}with locally finite graphs $\Gamma_1,\dots,\Gamma_{10}$ on $E$ and qubit-local Clifford automorphisms $\kappa_0,\dots,\kappa_{10}$.
+\end{theorem}
+
+Some of the graphs may be empty, and ten need not be the least possible number.
+
+These statements answer two questions in Cleve's lecture notes~\cite{Cle24}. Open question~1 reads ``is every state a graph
+state (up to qubit-local Cliffords)?'' \cite[page~7]{Cle24}, and the discussion ends with ``We do not know whether or not all infinite
+stabilizer states are graph states'' \cite[page~8]{Cle24}. By \cref{cor:state} they are. The same question is in Kong's
+thesis~\cite{Kong23}: ``Whether every maximal stabilizer is a graph state is still an open problem'' (page~52) and ``it is not known that
+every stabilizer has a graph state representation'' (page~57). Under Open question~2 Cleve asks:
+``Is there a Clifford operation that cannot be expressed as a finite alternation of qubit-local Cliffords and
+graph-controlled-Z operations?'' \cite[page~9]{Cle24}. By \cref{thm:clifford} there is none. Open question~3
+\cite[page~11]{Cle24}, whether all bipartite stabilizer states are tensor products of Bell states, is not addressed here.
+
+For $n$ qubits both statements are known. Every stabilizer state is a graph state up to one-qubit Clifford
+operations~\cite{VdN04}. Bravyi, Maslov and Nam~\cite{BMN22} showed that the number of global controlled-$Z$ layers needed for a
+Clifford operation is bounded independently of $n$. Nemirovsky, Peleg, Ben Kish and Shapira~\cite{NPBS25} reduced the number to
+six by writing an invertible matrix as a product of two symmetric ones, and a counting argument of Cleve, Ding and
+Schaeffer~\cite[Theorem~6]{CDS25} shows that for large $n$ three layers are not enough. We use the same symmetric factorization in
+the proof of \cref{thm:clifford}. The usual proof for states brings a matrix over the field with two elements into
+reduced form, and Cleve gives an example with infinitely many qubits where this breaks down \cite[page~8]{Cle24}. Two things have to be controlled in the
+infinite case: the operation at a qubit must be fixed at some finite stage, and each generator must stay finite. In the
+proof of \cref{thm:graph} this is achieved by choosing, for each qubit in turn, a generator with as few new qubits as possible.
+For \cref{thm:clifford} we show that an invertible matrix which, like its inverse, has finite rows and columns is a product of
+two block diagonal matrices with finite blocks (\cref{lem:two}). For singly infinite banded matrices with banded inverses such a
+factorization is due to Strang~\cite[Sections~3 and~5]{Str10}; see also \cite{Str13} and, for centered doubly infinite banded permutation matrices, Lindner and
+Strang~\cite[Theorem~2]{LS13}. That the matrices considered here are finite products of block diagonal ones is
+known; see \cite[Lemma~2.3]{HMZ22}, where the result is credited to Thomas~\cite{Tho96} and Vermes~\cite{Ver62}.
+
+\subsection*{The toric code}
+
+\leavevmode\phantomsection\label{def:graph}In the rest of the introduction $E$ is the edge set of an infinite connected graph $G$ with vertex set $V$,
+without loops or multiple edges, in which every vertex lies on finitely many edges. The main example is the square
+lattice, with $V=\ZZ^2$ and edges between points at distance one.
+\phantomsection\label{def:star}The star operator of a vertex $v$ is $A_v=\prod_{e\ni v}\sx_e$, the product over the edges
+that end at $v$. \phantomsection\label{def:even}A finite set $L\subset E$ is \emph{even} if every vertex lies on an even
+number of edges of $L$. We compare $\cD$ with the algebra
+\begin{equation}\label{eq:CD}
+ \cC_G\ =\ C^*\bigl(A_v,\,Z_L:\ v\in V,\ L\subset E\text{ finite and even}\bigr).
+\end{equation}
+It is commutative, since an even set contains an even number of the edges at any vertex. For the square lattice
+the even sets are the symmetric differences of boundaries of faces (\cref{lem:squares}). \phantomsection\label{def:face}Hence $\cC_{\ZZ^2}$ is the
+algebra $\cC$ generated by the star operators and the face operators $B_f=Z_{\partial f}$,
+where $\partial f$ is the set of the four edges of the face $f$. These are the commuting operators from which
+Kitaev~\cite{Kit03} built the toric code.
+
+\leavevmode\phantomsection\label{def:diagonal}Let $\mathcal B$ be a maximal abelian $*$-subalgebra of $\cA$. An element $a\in\cA$ is a
+\emph{normalizer} of $\mathcal B$ if $a\mathcal Ba^*\subset\mathcal B$ and $a^*\mathcal Ba\subset\mathcal B$. The algebra
+$\mathcal B$ is a \emph{$C^*$-diagonal} of $\cA$ if its normalizers generate $\cA$ as a $C^*$-algebra and every pure state of
+$\mathcal B$ has exactly one extension to a state of $\cA$. Two $C^*$-diagonals are \emph{equivalent} if an automorphism of
+$\cA$ carries one onto the other. The algebra $\cD$ is a $C^*$-diagonal (\cref{lem:D}).
+
+Polo Ojito and Prodan~\cite{PP26} proved that $\cC$ is a $C^*$-diagonal and that it is equivalent to $\cD$. Their proof
+identifies the Weyl groupoids of the two diagonals and does not produce an automorphism. They write that ``finding the
+explicit equivalence remains an open problem which seems to require fresh ideas'' \cite[Introduction]{PP26}, and they
+show that the natural bijection between star and face operators on one side and matrices $\sz_e$ on the other does not
+extend to an automorphism of $\cA$ \cite[Proposition~4.8]{PP26}. The products of star and face operators are strings of the forms $X_K$ and
+$Z_L$ and their products, so \cref{thm:graph} applies to them. It gives an automorphism that depends on choices made one qubit after another. The next theorem gives
+automorphisms by a formula, one for each suitable spanning tree.
+
+\leavevmode\phantomsection\label{def:tree}A spanning tree $T$ of $G$ is \emph{one-ended} if for every edge $e$ of $T$ one of the two
+components of $T-e$ is finite. As $G$ is infinite, the other component is infinite. We identify $T$ with its set of
+edges and write
+\begin{equation}\label{eq:UC}
+ \begin{aligned}
+ U_e&=\text{the vertex set of the finite component of }T-e &&(e\in T),\\
+ C_e&=\text{the edge set of the unique cycle in }T\cup\{e\} &&(e\in E\setminus T).
+ \end{aligned}
+\end{equation}
+
+\begin{figure}[t]
+\centering
+\newcommand{\treewindow}{%
+  \draw[black!22] (-0.6,-0.6) grid (5.6,3.6);
+  \foreach \a/\b/\c/\d in {0/3/1/3,1/3/1/2,0/2/1/2,2/3/1/3,1/2/2/2,2/2/2/1,0/1/0/0,1/1/2/1,2/1/2/0,0/0/1/0,1/0/2/0,2/0/3/0,%
+   3/0/4/0,4/0/5/0,3/1/3/0,3/2/3/1,3/3/4/3,4/3/4/2,4/2/4/1,4/1/4/0,5/1/5/0,5/2/5/1,5/3/5/2}{\draw[thin] (\a,\b)--(\c,\d);}
+  \draw[thin,->] (5,0)--(5.75,0);}
+\begin{tikzpicture}[scale=0.98]
+ \begin{scope}
+  \treewindow
+  \foreach \a/\b/\c/\d in {0/3/-0.6/3,0/3/0/3.6,1/3/1/3.6,2/3/2/3.6,2/3/3/3,2/3/2/2,0/2/-0.6/2,0/2/0/1,1/2/1/1}{\draw[line width=2pt,black!50] (\a,\b)--(\c,\d);}
+  \draw[line width=2.8pt] (1,2)--(2,2);
+  \foreach \x/\y in {0/3,1/3,2/3,0/2,1/2}{\fill (\x,\y) circle (2.6pt);}
+  \node[font=\footnotesize,fill=white,inner sep=1pt] at (1.5,1.72) {$e$};
+  \node[font=\footnotesize] at (2.5,-1.15) {(a) $e\in T$: $\aT(\sz_e)=\prod_{v\in U_e}A_v$};
+ \end{scope}
+ \begin{scope}[xshift=7.6cm]
+  \treewindow
+  \draw[line width=2pt,black!50] (2,2)--(2,0)--(3,0)--(3,2);
+  \draw[line width=2.8pt,dash pattern=on 4pt off 2pt] (2,2)--(3,2);
+  \node[font=\footnotesize,fill=white,inner sep=1pt] at (2.5,2.3) {$e$};
+  \node[font=\footnotesize] at (2.5,-1.15) {(b) $e\notin T$: $\aT(\sz_e)=Z_{C_e}$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The map $\aT$ near a part of a one-ended spanning tree (thin lines), which leaves the window at the arrow and is
+continued outside it. (a) A tree edge $e$. The five marked vertices form $U_e$. The product of their star operators is
+the product of $\sx$ over the ten thick edges, and $e$ is the only one of them in $T$. (b) An edge $e$ outside $T$
+(dashed). The cycle $C_e$ consists of $e$ and the path in $T$ between its ends, and $\aT(\sz_e)$ is the product of $\sz$
+over it.}
+\label{fig:map}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+Let $T$ be a one-ended spanning tree of $G$. \phantomsection\label{def:aT}There is a unique $*$-automorphism $\aT$ of $\cA$ with
+\begin{equation}\label{eq:alpha}
+ \begin{aligned}
+ \aT(\sz_e)&=\prod_{v\in U_e}A_v, &\qquad \aT(\sx_e)&=\sz_e &&(e\in T),\\
+ \aT(\sz_e)&=Z_{C_e}, &\qquad \aT(\sx_e)&=\sx_e &&(e\in E\setminus T).
+ \end{aligned}
+\end{equation}
+It satisfies $\aT(\cD)=\cC_G$, and for every vertex $v$ and every finite even set $L$
+\begin{equation}\label{eq:inv}
+ \aT^{-1}(A_v)\ =\ \prod_{e\in T,\ e\ni v}\sz_e,\qquad\qquad \aT^{-1}(Z_L)\ =\ \prod_{e\in L\setminus T}\sz_e .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:toric}
+If $T$ is a one-ended spanning tree of the square lattice, then $\aT(\cD)=\cC$. Such trees exist; the square spiral of
+\cref{sec:lattice} is one.
+\end{corollary}
+
+\Cref{fig:map} shows the two kinds of edges. The products over $U_e$ are needed for the following reason. A matrix
+$\sz_e$ anticommutes with the stars at both ends of $e$, and no nonzero element of $\cA$ anticommutes with one star
+operator and commutes with all the others; this is the obstruction in the proof of \cite[Proposition~4.8]{PP26}. The
+product over $U_e$ is $\sx$ over the edges that leave $U_e$, and $e$ is the only tree edge among them. So the product
+anticommutes with $\sz_e$ and commutes with $\sz_{e'}$ for every other tree edge $e'$. In the same way $e$ is the only edge of $C_e$
+outside $T$.
+
+\leavevmode\phantomsection\label{def:end}A graph $G$ as above has \emph{one end} if for every finite $W\subset V$ exactly one
+component of $G-W$ is infinite. That (a) implies (b) in the next theorem is a special case of a theorem of
+Halin~\cite{Hal64} on spanning trees that represent the ends of a graph.
+
+\begin{theorem}\label{thm:which}
+The following statements are equivalent.
+\begin{enumerate}
+\item[(a)] $G$ has one end.
+\item[(b)] $G$ has a one-ended spanning tree.
+\item[(c)] \phantomsection\label{def:alpha}There is an automorphism $\alpha$ of $\cA$ with $\alpha(\cD)=\cC_G$.
+\item[(d)] $\cC_G$ is a maximal abelian subalgebra of $\cA$.
+\end{enumerate}
+If they hold, then $\cC_G$ is a $C^*$-diagonal of $\cA$.
+\end{theorem}
+
+
+In \cref{sec:circuit} we give the graph and the set $N$ of \cref{thm:graph} that belong to $\aT$. In \cref{sec:qudit} we extend
+\cref{thm:main} to qudits of any dimension and \cref{thm:graph} to qudits of squarefree dimension; all other results are for qubits only.
+\Cref{sec:local} concerns every
+automorphism that implements the equivalence, not only the maps $\aT$. \phantomsection\label{def:escape}For a finite set
+$F\subset E$ we say that a vertex $v$ \emph{escapes} $F$ if there is an infinite path without repeated vertices that
+starts at $v$ and uses no edge of $F$. \phantomsection\label{def:dist}For $a\in\cA$ put
+$\dist(a,\cA_F)=\inf\{\|a-b\|:b\in\cA_F\}$. For a unitary $a$ this is at most $1$, because one can take $b=0$.
+
+\begin{theorem}\label{thm:local}
+Suppose that $G$ has one end. Let $\alpha$ be an automorphism of $\cA$ with $\alpha(\cD)=\cC_G$, and let $v\in V$. There are
+infinitely many edges $e$ such that $\dist(\alpha(\sz_e),\cA_F)=1$ for every finite set $F\subset E$ that $v$ escapes.
+\end{theorem}
+
+On $\ZZ^n$ with $n\ge2$ it follows that $\alpha(\sz_e)$ cannot be approximated with error less than $1$ by operators
+supported within a fixed distance of $e$, for all edges $e$ at once, and that $\alpha$ does not commute with the
+translations (\cref{cor:local}).
+
+\subsection*{Background}
+
+\paragraph{Commuting strings.} The strings modulo scalars form a vector space over the field with two
+elements, and commutation is recorded by a nondegenerate alternating form on it. A maximal commuting set
+corresponds to a subspace that equals its own orthogonal complement. In countable dimension every such
+subspace is spanned by one half of a symplectic basis. Gross states this for a wider class of forms and credits it to
+Kaplansky \cite[Corollary~2]{Gro76}; see also his classification of subspaces of alternating
+spaces~\cite[Theorem~4]{Gro67}. Together with \cref{lem:ext} below it shows that some Clifford automorphism
+maps $\cD$ onto $C^*(\mathcal S)$. In the terms of stabilizer states, Cleve writes that ``Eric showed that, for all stabilizer states, there
+always exists some set of generators of the stabilizer group that has a destabilizer'' \cite[page~8]{Cle24}; this refers to Eric Culf,
+and a destabilizer is the other half of such a basis. \Cref{thm:graph} adds that one graph layer between qubit-local operations is enough.
+For translation-invariant states on the infinite chain, Schlingemann, Vogts and Werner~\cite[Theorem~3.9]{SVW08} showed that a pure
+stabilizer state with one generator per site is the image of a product state under a Clifford cellular automaton.
+
+\paragraph{The toric code.} Alicki, Fannes and Horodecki~\cite[Section~2.2]{AFH07} computed the ground state of the
+toric code on the infinite plane and stated that $\cC$ equals its own commutant. The existence of the equivalence between $\cC$ and $\cD$ is
+\cite[Theorem~4.7]{PP26}. Cheng, Higson, Polo Ojito and Prodan~\cite{CHPP26} show for stabilizer codes over a finite abelian
+group that every Lagrangian subgroup of the Pauli module gives a $C^*$-diagonal \cite[Theorem~3.4]{CHPP26} and that the
+Weyl groupoids of all these diagonals are isomorphic, with trivial twists \cite[Corollary~3.14, Proposition~3.15 and
+Theorem~3.16]{CHPP26}. For a finite surface code, Lang and B\"uchler~\cite[Theorem~1]{LB12} use a spanning tree to turn a
+ground state into a graph state by Hadamard gates on the edges outside the tree, and they describe the graph by
+fundamental cycles and cuts. The construction of \cref{thm:main} is the analogue on an infinite graph; what the infinite case adds is the
+condition that all these cuts be finite. Nussinov and
+Ortiz~\cite{NO09} show that the toric code on a torus has the partition function of two decoupled circular Ising chains, one
+for the stars and one for the faces. For the spiral of \cref{sec:lattice}, $\aT^{-1}$ carries the stars and the faces to the terms
+of two such chains. Bravyi, Hastings and Verstraete~\cite{BHV06} bound from below the time that a local evolution
+needs to create topological order in a finite system.
+Naaijkens~\cite[Theorem~3.7]{Naa11} constructed superselection sectors of the toric code on the plane, and Naaijkens
+and Ogata~\cite{NO22} showed that a state with nontrivial sectors is not carried to a product state by an automorphism
+of a class that contains those generated by suitable local interactions.
+
+\paragraph{Contribution.} The main results are \cref{thm:graph,thm:clifford}, which hold for arbitrary maximal commuting sets and
+arbitrary Clifford automorphisms, and \cref{thm:local}, which makes no assumption on how the automorphism arises. The step from an
+invertible matrix to layers by symmetric factors is known for finitely many qubits; the proof in the infinite case also uses \cref{thm:graph} and \cref{lem:two}. \Cref{thm:main} is an explicit construction with
+the usual cycles and cuts of a spanning tree. \Cref{thm:which} determines the graphs on which it is possible.
+
+\section{Pauli strings and automorphisms}\label{sec:pauli}
+
+Since
+$\sz_e\sx_e=-\sx_e\sz_e$ and $(\sx_e)^2=(\sz_e)^2=1$, and since matrices at different sites commute, \phantomsection\label{def:KL}we have for finite sets $K,L,K',L'\subset E$
+\begin{equation}\label{eq:mult}
+ X_KZ_L\,X_{K'}Z_{L'}\ =\ (-1)^{|L\cap K'|}\,X_{K\triangle K'}Z_{L\triangle L'},\qquad
+ (X_KZ_L)^*\ =\ (-1)^{|K\cap L|}X_KZ_L ,
+\end{equation}
+\phantomsection\label{def:triangle}where $\triangle$ is the symmetric difference. In particular $X_K$ and $Z_L$ commute if $|K\cap L|$ is even and
+anticommute if it is odd. Two nontrivial entries at the same site commute exactly when they are equal, \phantomsection\label{def:PP}so two strings $P,P'$ commute if and only if
+\begin{equation}\label{eq:entries}
+ \text{the number of sites $e$ with}\quad 1\neq P(e)\neq P'(e)\neq1\quad\text{is even.}
+\end{equation}
+\leavevmode\phantomsection\label{def:iunit}For every string $P$ one of $P$ and $iP$, where $i^2=-1$, is self-adjoint, and a self-adjoint multiple of $P$ of norm one has square $1$.
+\phantomsection\label{def:trace}Let $\tau$ be the normalized trace on $\cA$. Then $\tau(P)=0$ for
+every Pauli string $P\ne1$, so different strings are orthogonal for the inner product $\tau(a^*b)$. The strings with
+$K,L\subset F$ form a basis of $\cA_F$.
+
+\begin{lemma}\label{lem:ext}
+For each $e\in E$ let $P_e$ and $Q_e$ be self-adjoint unitaries that are scalar multiples of Pauli strings, such that $P_eQ_e=-Q_eP_e$ for all $e$
+and all other pairs among these elements commute. Suppose that every $\sx_e$ and every $\sz_e$ is a scalar multiple of a product of
+finitely many of them. Then there is a unique $*$-automorphism $\alpha$ of $\cA$ with $\alpha(\sz_e)=P_e$ and
+$\alpha(\sx_e)=Q_e$ for all $e$. It is a Clifford automorphism.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:alphaF}For finite $F\subset E$ define a linear map $\alpha_F\colon\cA_F\to\cA$ on the
+basis of strings by $\alpha_F(X_KZ_L)=\prod_{e\in K}Q_e\prod_{e\in L}P_e$. The identities \eqref{eq:mult} follow from the
+relations between the $\sx_e$ and $\sz_e$ alone, and $Q_e,P_e$ satisfy the same relations. So $\alpha_F$ is a unital
+$*$-homomorphism. As $\cA_F$ is simple, $\alpha_F$ is injective, hence isometric. For $F\subset F'$ the map $\alpha_{F'}$
+extends $\alpha_F$, so there is a common extension to an isometric unital $*$-homomorphism $\alpha\colon\cA\to\cA$. Its
+range is closed and contains every $\sx_e$ and $\sz_e$, so it is $\cA$. Uniqueness holds because these matrices generate
+$\cA$. The image of a string is a product of strings up to a scalar, hence a string up to a scalar.
+\end{proof}
+
+The automorphisms $\hd_J$ and $\cz_\Gamma$ of \cref{sec:intro} exist by \cref{lem:ext}; \phantomsection\label{def:eprime}for $\cz_\Gamma$ note that $\sx_eZ_{\Gamma(e)}$ and $\sx_{e'}Z_{\Gamma(e')}$ commute
+because $e'\in\Gamma(e)$ exactly when $e\in\Gamma(e')$. Both are their own inverses.
+
+\begin{lemma}\label{lem:cliff}
+Let $\gamma$ be a Clifford automorphism of $\cA$. Then $\gamma$ induces a bijection of the set of strings modulo scalars, and $\gamma^{-1}$ is a Clifford
+automorphism. If $\gamma'$ is a Clifford automorphism that agrees with $\gamma$ up to scalars at all $\sx_e$ and $\sz_e$, then
+$\gamma'=\gamma\circ\rho$, where $\rho$ is a qubit-local Clifford automorphism with $\rho(\sx_e)=\pm\sx_e$ and $\rho(\sz_e)=\pm\sz_e$ for all $e$.
+\end{lemma}
+\begin{proof}
+The trace is unique, so $\tau\circ\gamma=\tau$, and $\gamma$ maps different strings to orthogonal elements. These are not proportional. If a string $R$ were not
+proportional to the image of any string, it would be orthogonal to the images of all strings, hence to $\gamma(\cA)=\cA$, although
+$\tau(R^*R)=1$. This proves the first statement. For the second, $\rho=\gamma^{-1}\circ\gamma'$ multiplies every $\sx_e$ and $\sz_e$ by a scalar, which is
+$\pm1$ because the image is self-adjoint with square $1$.
+\end{proof}
+
+\begin{lemma}\label{lem:D}
+\phantomsection\label{def:ED}There is a linear map $\mathcal E_{\cD}\colon\cA\to\cD$ of norm one that fixes every $Z_L$ and maps $X_KZ_L$ to $0$ if
+$K\neq\emptyset$. The algebra $\cD$ is a $C^*$-diagonal of $\cA$. \phantomsection\label{def:phistate}If $M\subset E$ is finite and $\varphi$ is a state of $\cA$ with
+$\varphi(\sz_e)=\varepsilon_e\in\{1,-1\}$ for all $e\in E\setminus M$, then for finite $K,L\subset E\setminus M$
+\begin{equation}\label{eq:char}
+ \varphi(X_KZ_L)\ =\ \begin{cases}\prod_{e\in L}\varepsilon_e&\text{if }K=\emptyset,\\ 0&\text{if }K\ne\emptyset.\end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For finite $F\subset E$ the map $a\mapsto2^{-|F|}\sum_{L\subset F}Z_LaZ_L$ on $\cA$ has norm one. It fixes every
+$Z_{L'}$, and it maps $X_KZ_{L'}$ to $0$ if $K\cap F\neq\emptyset$ and to itself otherwise. On a linear combination of
+strings these maps do not depend on $F$ once $F$ is large, so they converge pointwise on $\cA$ to a map
+$\mathcal E_{\cD}$ with the stated properties.
+
+If $a\in\cA$ commutes with $\cD$, then each of these maps fixes $a$. So $a=\mathcal E_{\cD}(a)\in\cD$, and $\cD$ is
+maximal abelian. If $P$ is a Pauli string, then $PZ_LP^*=\pm Z_L$, so $P$ normalizes $\cD$, and the Pauli
+strings generate $\cA$.
+
+For \eqref{eq:char}, note that $\varphi((\sz_e-\varepsilon_e)^2)=2-2\varepsilon_e\varphi(\sz_e)=0$ for $e\notin M$. The Cauchy--Schwarz
+inequality gives $\varphi(\sz_ea)=\varepsilon_e\varphi(a)=\varphi(a\sz_e)$ for all $a\in\cA$. This proves the case
+$K=\emptyset$. If $e\in K$, then $\varphi(X_KZ_L)=\varphi(\sz_eX_KZ_L\sz_e)=-\varphi(X_KZ_L)$, which proves the other case.
+Finally, a pure state of $\cD$ is a character, so it takes values $\pm1$ at the $\sz_e$. It extends to a state of
+$\cA$ by the Hahn--Banach theorem, and by \eqref{eq:char} with $M=\emptyset$ the extension is unique.
+\end{proof}
+
+\section{Maximal commuting sets}\label{sec:sets}
+
+In this section $\mathcal S$ is a maximal commuting set of strings.
+
+\begin{lemma}\label{lem:lines}
+There are nontrivial entries $\lambda(e)\in\{\sx_e,\sz_e,\sx_e\sz_e\}$ and strings $S_e\in\mathcal S$, for all $e\in E$, with
+\begin{equation}\label{eq:gen}
+ S_e(e)\notin\{1,\lambda(e)\},\qquad S_e(f)\in\{1,\lambda(f)\}\quad\text{for all } f\in E\setminus\{e\}.
+\end{equation}
+For such $\lambda$ and $S_e$, every $P\in\mathcal S$ is a scalar multiple of the product of the $S_e$ over the finitely many $e$ with $P(e)\notin\{1,\lambda(e)\}$. In
+particular $1$ is the only element of $\mathcal S$ all of whose entries satisfy $P(e)\in\{1,\lambda(e)\}$.
+
+If $\mathcal S$ is generated by strings $X_K$ and strings $Z_L$, one can choose $\lambda(e)\in\{\sx_e,\sz_e\}$ for all $e$ and
+$S_e$ of the form $X_K$ if $\lambda(e)=\sz_e$ and of the form $Z_L$ if $\lambda(e)=\sx_e$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:adm}Suppose that $\lambda(f)$ has been chosen for all $f$ in a finite set $A\subset E$. We call a string \emph{flat} on $A$ if its entry at
+every $f\in A$ is $1$ or $\lambda(f)$. We say that $A$ is \emph{good} if $1$ is the only element of $\mathcal S$ that is supported in $A$ and flat on $A$. The empty set is good.
+Products of strings that are flat on $A$ are flat on $A$, up to a scalar.
+
+\emph{Step (i): a new site.} Let $A$ be good and $e\notin A$. We claim that for at most one of the three possible values of $\lambda(e)$ the set
+$A\cup\{e\}$ is not good. Suppose that two different values $\lambda$ and $\lambda'$ fail. Then there are nontrivial $P,P'\in\mathcal S$ that are supported in $A\cup\{e\}$ and flat on
+$A$ with $P(e)\in\{1,\lambda\}$ and $P'(e)\in\{1,\lambda'\}$. As $A$ is good, $P(e)=\lambda$ and $P'(e)=\lambda'$. At a site of $A$ the entries of $P$ and $P'$ are not both
+nontrivial and different. At $e$ they are. By \eqref{eq:entries} $P$ and $P'$ anticommute, which is impossible in $\mathcal S$. So $\lambda(e)$ can be chosen such that $A\cup\{e\}$ is good.
+
+\emph{Step (ii): a generator.} Let $A$ be good and $e\in A$. We first show that there is $P\in\mathcal S$ with
+\begin{equation}\label{eq:adm}
+ P(e)\notin\{1,\lambda(e)\},\qquad P(f)\in\{1,\lambda(f)\}\quad\text{for } f\in A\setminus\{e\}.
+\end{equation}
+\phantomsection\label{def:ellf}For $P\in\mathcal S$ and $f\in A$ let $\ell_f(P)\in\ZZ/2$ be $0$ if $P(f)\in\{1,\lambda(f)\}$ and $1$ otherwise. So $\ell_f(P)=1$ exactly if $P$ anticommutes with the
+matrix $\lambda(f)$ at $f$. Hence $P\mapsto(\ell_f(P))_{f\in A}$ is a homomorphism from $\mathcal S$ modulo scalars to $(\ZZ/2)^A$. If it is not onto, its image lies in the kernel of a nonzero linear functional,
+so there is a nonempty $A'\subset A$ with $\sum_{f\in A'}\ell_f(P)=0$ for all $P\in\mathcal S$. The string that is $\lambda(f)$ at the sites $f\in A'$ and $1$ elsewhere
+then commutes with all $P\in\mathcal S$. By maximality it belongs to $\mathcal S$. It is flat on $A$, supported in $A$ and not $1$, and this contradicts that $A$ is good. So the homomorphism is onto,
+and there is $P$ with \eqref{eq:adm}.
+
+\phantomsection\label{def:B}Among all $P\in\mathcal S$ with \eqref{eq:adm} choose one for which the finite set $B=\{f\in E\setminus A:P(f)\neq1\}$ has the least number of elements. Put $S_e=P$ and
+$\lambda(f)=P(f)$ for $f\in B$. We claim that $A\cup B$ is good. Suppose that $Q\in\mathcal S$ is nontrivial, supported in $A\cup B$ and flat on $A\cup B$. As $A$ is good, $Q(f)\ne1$ for some $f\in B$, so
+$Q(f)=\lambda(f)=P(f)$. The string proportional to $PQ$ belongs to $\mathcal S$ and satisfies \eqref{eq:adm}, because $Q$ is flat on $A$. Outside $A$ it is supported in $B\setminus\{f\}$. This contradicts the choice of $P$.
+
+Now $S_e$ is supported in $A\cup B$, and \eqref{eq:gen} holds for $S_e$ whatever is chosen later outside $A\cup B$.
+
+\emph{Conclusion.} Enumerate $E$. Start with the empty set, and treat the elements $e$ of $E$ in turn: if $\lambda(e)$ has not been chosen, choose it by step (i); then choose
+$S_e$ by step (ii). We obtain increasing good finite sets with union $E$, all $\lambda(e)$, and strings $S_e\in\mathcal S$ with \eqref{eq:gen}.
+
+For the second statement let $\lambda$ and $S_e$ be any choice with \eqref{eq:gen}. Let $P\in\mathcal S$, and let $R$ be the string proportional to the product of $P$ and all $S_e$ with
+$P(e)\notin\{1,\lambda(e)\}$. By \eqref{eq:gen}, $R(f)\in\{1,\lambda(f)\}$ for all $f$. So $R\in\mathcal S$ and it commutes with every $S_e$. By \eqref{eq:entries} and \eqref{eq:gen}, $S_e$ and $R$ can have different nontrivial entries only at $e$, so
+$R(e)=1$. This holds for all $e$, hence $R=1$. The last assertion of this part is the case in which the product is empty.
+
+\emph{Two types.} Let $\mathcal S$ be generated by strings $X_K$ and $Z_L$. If $X_KZ_L\in\mathcal S$, then $X_K,Z_L\in\mathcal S$. In step (i) at most one of the values $\sx_e,\sz_e$ fails, so we can choose $\lambda(e)$ among these two.
+In step (ii) assume that all $\lambda(f)$ with $f\in A$ are of this kind, and let $P=X_KZ_L$ be the string chosen there. If $\lambda(e)=\sz_e$, replace $P$ by $X_K$. Its entry at $e$ is $\sx_e$. Let $f\in A\setminus\{e\}$. If $\lambda(f)=\sx_f$, the entry
+of $X_K$ at $f$ is $1$ or $\sx_f$; if $\lambda(f)=\sz_f$, then $f\notin K$. So $X_K$ satisfies \eqref{eq:adm}, and it has no larger support than $P$. Then $\lambda(f)=\sx_f$ for $f\in B$. If
+$\lambda(e)=\sx_e$, replace $P$ by $Z_L$ in the same way, and $\lambda(f)=\sz_f$ for $f\in B$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:graph}]
+Let $\lambda(e)$ and $S_e$ be as in \cref{lem:lines}. The one-qubit Clifford operations permute the three classes of nontrivial entries in all six ways. So there is a qubit-local Clifford automorphism $\kappa$ that
+maps, up to scalars, $\sz_e$ to $\lambda(e)$ and $\sx_e$ to $S_e(e)$, for all $e$. By \eqref{eq:gen}, $\kappa^{-1}(S_e)$ is a multiple of $\sx_eZ_{\Gamma(e)}$, where
+$\Gamma(e)=\{f\ne e:S_e(f)\neq1\}$ is finite. For $e\neq f$ the strings $\sx_eZ_{\Gamma(e)}$ and $\sx_fZ_{\Gamma(f)}$ commute, because $S_e$ and $S_f$ do. So $f\in\Gamma(e)$ if and only if $e\in\Gamma(f)$, and $\Gamma$ is a locally finite graph. The
+strings $S_e$ generate $\mathcal S$ by \cref{lem:lines}.
+
+The automorphism $\kappa\circ\cz_\Gamma\circ\hd_E$ maps $\sz_e$ to $\kappa(\sx_eZ_{\Gamma(e)})$, which is a multiple of $S_e$. These elements generate $C^*(\mathcal S)$.
+
+In the case of two types let $N=\{e:\lambda(e)=\sx_e\}$. For $e\notin N$ the string $S_e=X_K$ has $K\setminus\{e\}\subset N$, and for $e\in N$ the string $S_e=Z_L$ has $L\setminus\{e\}\subset E\setminus N$, by \eqref{eq:gen}. So
+$\hd_N(S_e)=\sx_eZ_{\Gamma(e)}$ in both cases, and we can take $\kappa=\hd_N$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:state}]
+Let $\mathcal S$ belong to $\omega$, and let $\kappa$ and $\Gamma$ be as in \cref{thm:graph}. Then $\kappa(\sx_eZ_{\Gamma(e)})$ is a self-adjoint unitary and a multiple of an element of $\mathcal S$, so $\omega$ has the value $1$ or $-1$ there. Let $\rho$ be the qubit-local
+automorphism that fixes all $\sz_e$, maps $\sx_e$ to $-\sx_e$ if this value is $-1$, and fixes $\sx_e$ otherwise. Replace $\kappa$ by $\kappa\circ\rho$. Now $\omega\circ\kappa$ has the value $1$ at all $\sx_eZ_{\Gamma(e)}$.
+There is only one such state: its composition with $\cz_\Gamma\circ\hd_E$ has the value $1$ at every $\sz_e$, and \cref{lem:D} applies.
+\end{proof}
+
+\begin{remark}\label{rem:comb}
+In the proof of \cref{lem:lines} it is not enough that every finite set is good. Let $\mathcal S$ consist of the strings $X_{\delta U}Z_L$ with $U\subset\ZZ^2$ finite and $L$ even, where $\delta U$ is the set of edges of the square lattice
+with one end in $U$. It is a maximal commuting set by \cref{thm:which}(d). Let the comb $T$ consist of all vertical edges and the edges between points $(j,0)$ and $(j+1,0)$. Put $\lambda(e)=\sz_e$ for $e\in T$ and
+$\lambda(e)=\sx_e$ for $e\notin T$. No nontrivial element of $\mathcal S$ has all entries in $\{1,\lambda(e)\}$, since $T$ is a spanning tree and so contains no cycle and meets every nonempty $\delta U$. But for a vertical edge $e$
+there is no $S_e$. It would be $X_{\delta U}Z_L$ with $T\cap\delta U=\{e\}$. Then $U$ is a side of $T-e$, and both sides are infinite. In step (ii) the generator is chosen first, and the values of $\lambda$ at its other sites
+follow from it. The sliding $XYZ$ state of \cite[pages~7 and~8]{Cle24} is a similar example with generators that are not of two types. There no nontrivial string of $\mathcal S$ has all
+entries in $\{1,\sz_e\}$, and still \eqref{eq:gen} has no solution with $\lambda(e)=\sz_e$ for all $e$.
+\end{remark}
+
+\section{Clifford automorphisms}\label{sec:clifford}
+
+\leavevmode\phantomsection\label{def:finmat}We identify a finite subset of $E$ with its indicator function, an element of the space $\mathcal V$ of functions $E\to\ZZ/2$ with finite support, and write the symmetric difference
+as a sum. A matrix with rows and columns indexed by $E$ is \emph{row- and column-finite} if each of its rows and each of its columns has finitely many nonzero entries. Such matrices over $\ZZ/2$ act on $\mathcal V$. Their products and
+transposes are again row- and column-finite.
+
+By \cref{lem:cliff} a Clifford automorphism $\gamma$ acts on strings modulo scalars, and by \eqref{eq:mult} this is a linear bijection $(K,L)\mapsto(K',L')$ of $\mathcal V\oplus\mathcal V$, where $\gamma(X_KZ_L)$ is a multiple of $X_{K'}Z_{L'}$. We call it the action of $\gamma$.
+\phantomsection\label{def:shear}For a row- and column-finite symmetric matrix $R$ over $\ZZ/2$ consider the maps
+\begin{equation}\label{eq:shear}
+ u_R(K,L)=(K,\,L+RK),\qquad l_R(K,L)=(K+RL,\,L).
+\end{equation}
+
+\begin{lemma}\label{lem:shear}
+For every row- and column-finite symmetric $R$ there are a locally finite graph $\Gamma$ and a qubit-local Clifford automorphism $\theta$ such that $\cz_\Gamma\circ\theta$ has the action $u_R$, and
+$\hd_E\circ\cz_\Gamma\circ\theta\circ\hd_E$ has the action $l_R$. Moreover $u_R\circ u_{R'}=u_{R+R'}$.
+\end{lemma}
+\begin{proof}
+Let $e$ and $f\ne e$ be adjacent in $\Gamma$ if the entry of $R$ at $(e,f)$ is $1$. This is a graph because $R$ is symmetric, and it is locally finite because $R$ is row- and column-finite. Let $\theta$ fix all $\sz_e$, map $\sx_e$ to
+$i\sx_e\sz_e$ if the diagonal entry of $R$ at $e$ is $1$, and fix $\sx_e$ otherwise. It exists by \cref{lem:ext}, and it is a phase gate at the sites with diagonal entry $1$. Then $\cz_\Gamma\circ\theta$ fixes $\sz_e$ and maps $\sx_e$ to a multiple of $\sx_eZ_{R\{e\}}$, where $R\{e\}$ is the column of $R$ at $e$. The conjugation by $\hd_E$ exchanges the roles of $K$ and $L$. The last
+statement is clear.
+\end{proof}
+
+\begin{lemma}\label{lem:sym}
+Every \phantomsection\label{def:Wk}invertible $n\times n$ matrix $W$ over a field $k$ can be written as $W=Q_1Q_2^{-1}$ with invertible symmetric matrices $Q_1,Q_2$ over $k$.
+\end{lemma}
+\begin{proof}
+This is a form of a theorem of Taussky and Zassenhaus~\cite{TZ59}, that some invertible symmetric matrix transforms $W$ into its transpose. We include a proof. \phantomsection\label{def:form}The space $k^n$ is a module over the polynomial ring $k[t]$, with $t$ acting as $W$, so it is a direct sum of modules
+$k[t]/(p)$ with $p$ monic. On $k[t]/(p)$, with $m=\deg p$, let $\mu(g)$ be the coefficient of $t^{m-1}$ in the representative of $g$ of degree less than $m$, and put $b(g,h)=\mu(gh)$. This is a symmetric bilinear form with $b(tg,h)=b(g,th)$. It is nondegenerate, because
+a nonzero $g$ with representative of degree $j$ has $b(g,t^{m-1-j})\neq0$. The orthogonal sum of these forms is a nondegenerate symmetric form on $k^n$. Let $Q$ be its matrix, $b(x,y)=x^{\mathsf T}Qy$.
+Then $b(Wx,y)=b(x,Wy)$ means $W^{\mathsf T}Q=QW$. So $QW$ is symmetric, since $(QW)^{\mathsf T}=W^{\mathsf T}Q$. Hence $W=Q^{-1}(QW)$ is a product of two invertible symmetric matrices. Take $Q_1=Q^{-1}$ and $Q_2=(QW)^{-1}$.
+\end{proof}
+
+For finitely many qubits the use of this factorization for Clifford operations is in \cite{NPBS25}. For infinitely many we also need the next lemma.
+That the invertible matrices considered there are generated by block diagonal ones is a theorem of Thomas~\cite{Tho96}, and Vermes~\cite{Ver62}
+proved it over the complex numbers; both are cited here after \cite[Lemma~2.3]{HMZ22}. For singly infinite banded matrices with banded
+inverses the factorization into two factors is due to Strang~\cite[Sections~3 and~5]{Str10}. The proof below has the same pattern of two
+partitions into blocks that are offset against each other, here with blocks of varying size.
+
+\begin{lemma}\label{lem:two}
+Let $W$ be a row- and column-finite matrix over a field, with rows and columns indexed by $E$, that has a row- and column-finite inverse. Then $W=W_1W_2$, where each $W_i$ is block diagonal for some partition of $E$ into finite sets, with invertible blocks.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:window}Identify $E$ with $\{1,2,\dots\}$ by an enumeration. For integers $0=n_0<n_1<n_2<\cdots$ let $\mathcal V_k$ be the space of finitely supported vectors with support in $\{1,\dots,n_k\}$ and $\mathcal V^k$ the space of those with support in $\{n_k+1,n_k+2,\dots\}$. The first $n_k$ rows and the first $n_k$ columns of $W$ and $W^{-1}$ have finitely many
+nonzero entries. So, given $n_k$, all large $n_{k+1}$ satisfy
+\begin{equation}\label{eq:tri}
+ W^{\pm1}\mathcal V_k\subset\mathcal V_{k+1},\qquad W^{\pm1}\mathcal V^{k+1}\subset\mathcal V^{k}.
+\end{equation}
+Choose the $n_k$ inductively in this way. Let $k\ge1$. Applying $W$ to the inclusions for $W^{-1}$ we get
+\begin{equation}\label{eq:sandwich}
+ \mathcal V_{k-1}\subset W\mathcal V_k\subset\mathcal V_{k+1},\qquad \mathcal V^{k+1}\subset W\mathcal V^k\subset\mathcal V^{k-1}.
+\end{equation}
+\phantomsection\label{def:XYk}Let $\mathcal W_k=\mathcal V_{k+1}\cap\mathcal V^{k-1}$, the vectors with support in the window $\{n_{k-1}+1,\dots,n_{k+1}\}$, and put
+\[
+ \mathcal X_k=W\mathcal V_k\cap\mathcal W_k,\qquad \mathcal Y_k=W\mathcal V^k\cap\mathcal W_k .
+\]
+As $\mathcal V_{k+1}=\mathcal V_{k-1}\oplus\mathcal W_k$ and $\mathcal V^{k-1}=\mathcal W_k\oplus\mathcal V^{k+1}$, \eqref{eq:sandwich} gives
+\begin{equation}\label{eq:window}
+ W\mathcal V_k=\mathcal V_{k-1}\oplus\mathcal X_k,\qquad W\mathcal V^k=\mathcal Y_k\oplus\mathcal V^{k+1}.
+\end{equation}
+The space of all finitely supported vectors is $\mathcal V_k\oplus\mathcal V^k$, and $W$ is bijective on it. So it is equal to $W\mathcal V_k\oplus W\mathcal V^k=\mathcal V_{k-1}\oplus\mathcal X_k\oplus\mathcal Y_k\oplus\mathcal V^{k+1}$. It is also equal to $\mathcal V_{k-1}\oplus\mathcal W_k\oplus\mathcal V^{k+1}$, and $\mathcal X_k\oplus\mathcal Y_k\subset\mathcal W_k$. Therefore
+$\mathcal W_k=\mathcal X_k\oplus\mathcal Y_k$. By \eqref{eq:window}, $\dim\mathcal X_k=\dim\mathcal V_k-\dim\mathcal V_{k-1}=n_k-n_{k-1}$, and hence $\dim\mathcal Y_k=n_{k+1}-n_k$.
+
+The windows for $k=1,3,5,\dots$ form a partition of $\{1,2,\dots\}$. For odd $k$ choose an invertible linear map of $\mathcal W_k$ that carries the vectors with support in $\{n_{k-1}+1,\dots,n_k\}$ onto $\mathcal X_k$ and those with support in $\{n_k+1,\dots,n_{k+1}\}$ onto $\mathcal Y_k$. Let $W_1$ be the block diagonal matrix with these blocks. It preserves $\mathcal V_{k-1}$
+and $\mathcal V^{k+1}$ for odd $k$, because these are sums of windows. So by \eqref{eq:window}
+\[
+ W_1\mathcal V_k=\mathcal V_{k-1}\oplus\mathcal X_k=W\mathcal V_k,\qquad W_1\mathcal V^k=\mathcal Y_k\oplus\mathcal V^{k+1}=W\mathcal V^k\qquad(k\text{ odd}).
+\]
+Hence $W_2=W_1^{-1}W$ maps $\mathcal V_k$ onto $\mathcal V_k$ and $\mathcal V^k$ onto $\mathcal V^k$ for every odd $k$. It therefore maps $\mathcal V_1$ onto itself and $\mathcal V_{k+2}\cap\mathcal V^k$ onto itself for every odd $k$, so it is block diagonal for the partition into $\{1,\dots,n_1\}$ and the sets $\{n_k+1,\dots,n_{k+2}\}$, $k$ odd.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:clifford}]
+\emph{Reduction to automorphisms that preserve $\cD$.} The set of all $Z_L$ is a maximal commuting set. By \cref{lem:cliff} the strings proportional to the $\gamma(Z_L)$ form a maximal commuting set $\mathcal S$. Let $\kappa$ and $\Gamma$ be as in \cref{thm:graph}, and put $\alpha=\kappa\circ\cz_\Gamma\circ\hd_E$. Up to scalars, $\alpha$ maps the strings $Z_L$ onto
+$\mathcal S$. \phantomsection\label{def:delta}So $\delta=\alpha^{-1}\circ\gamma$ is a Clifford automorphism that permutes the strings $Z_L$ up to scalars. Its action has the form
+\begin{equation}\label{eq:delta}
+ (K,L)\ \mapsto\ (WK,\ RK+ML)
+\end{equation}
+with matrices $W,R,M$ over $\ZZ/2$ whose columns have finitely many nonzero entries. \phantomsection\label{def:primes}The action of $\delta^{-1}$ has the same form, with matrices $W',R',M'$, and $WW'=W'W=1$, $MM'=M'M=1$.
+
+\emph{Rows.} The strings $X_KZ_L$ and $X_{K'}Z_{L'}$ commute if and only if $K^{\mathsf T}L'+L^{\mathsf T}K'=0$, and $\delta$ preserves commutation. For $\delta(X_K)$ and $\delta(Z_L)$ this gives $(WK)^{\mathsf T}ML=K^{\mathsf T}L$ for all $K,L\in\mathcal V$, that is, $W^{\mathsf T}M=1$. The columns of $M$ and $M'$ and the rows of
+$W^{\mathsf T}$ have finitely many nonzero entries, so the product $W^{\mathsf T}MM'$ is associative. Hence $W^{\mathsf T}=W^{\mathsf T}(MM')=(W^{\mathsf T}M)M'=M'$. Thus the columns of $W^{\mathsf T}$, which are the rows of $W$, have finitely many nonzero entries. So $W$ is row- and column-finite, and so is $M'$. The same argument for $\delta^{-1}$ gives
+$W'^{\mathsf T}=M$ and shows that $W'=W^{-1}$ and $M=(W^{\mathsf T})^{-1}$ are row- and column-finite.
+
+\emph{The shear.} The images of $X_K$ and $X_{K'}$ commute, so $(WK)^{\mathsf T}RK'+(RK)^{\mathsf T}WK'=0$ for all $K,K'\in\mathcal V$. Hence $H=W^{\mathsf T}R$ is symmetric. Its columns have finitely many nonzero entries, because this holds for $R$ and $W^{\mathsf T}$, and by symmetry so do its rows. So $H$ is row- and column-finite. As $MW^{\mathsf T}=1$, we have $R=MH$, and \eqref{eq:delta} is the composition
+\begin{equation}\label{eq:wh}
+ \delta\ \sim\ m_W\circ u_H,\qquad m_W(K,L)=\bigl(WK,\,(W^{\mathsf T})^{-1}L\bigr),
+\end{equation}
+where $\sim$ means that $\delta$ has this action.
+
+\emph{Symmetric factors.} By \cref{lem:two}, $W=W_1W_2$ with block diagonal $W_1,W_2$. By \cref{lem:sym}, applied in every block, $W_1=Q_1Q_2^{-1}$ and $W_2=Q_3Q_4^{-1}$, where $Q_1,\dots,Q_4$ are block diagonal symmetric matrices with invertible finite blocks. For such a matrix $Q$ a direct computation with \eqref{eq:shear} gives
+\begin{equation}\label{eq:swap}
+ u_{Q^{-1}}\circ l_Q\circ u_{Q^{-1}}\,(K,L)\ =\ (QL,\ Q^{-1}K),
+\end{equation}
+since the three maps carry $(K,L)$ to $(K,L+Q^{-1}K)$, then to $(QL,L+Q^{-1}K)$, then to $(QL,Q^{-1}K)$. The composition of the maps \eqref{eq:swap} for $Q=Q_1$ and $Q=Q_2$ is $(K,L)\mapsto(Q_1Q_2^{-1}K,Q_1^{-1}Q_2L)=m_{W_1}(K,L)$, and in the same way for $W_2$. As $m_W=m_{W_1}\circ m_{W_2}$, \eqref{eq:wh} and the rule
+$u_R\circ u_{R'}=u_{R+R'}$ give
+\begin{equation}\label{eq:nine}
+ \delta\ \sim\ u_{Q_1^{-1}}\, l_{Q_1}\, u_{Q_1^{-1}+Q_2^{-1}}\, l_{Q_2}\, u_{Q_2^{-1}+Q_3^{-1}}\, l_{Q_3}\, u_{Q_3^{-1}+Q_4^{-1}}\, l_{Q_4}\, u_{Q_4^{-1}+H}.
+\end{equation}
+
+\emph{Counting.} By \cref{lem:shear} each of the nine factors in \eqref{eq:nine} is the action of a composition of one graph layer and qubit-local automorphisms. By \cref{lem:cliff} the composition of these automorphisms differs from $\delta$ only by a qubit-local automorphism on the right. So $\delta$ is an alternation with nine graph layers, and $\gamma=\kappa\circ\cz_\Gamma\circ\hd_E\circ\delta$ is one with ten.
+Neighbouring qubit-local automorphisms are composed into one, which gives \eqref{eq:layers}.
+\end{proof}
+
+\section{Proof of \texorpdfstring{\cref{thm:main}}{Theorem 4}}\label{sec:proof}
+
+\leavevmode\phantomsection\label{def:cut}For $U\subset V$ let $\delta U$ be the set of edges with exactly one end in $U$. If $U$ is
+finite, then $\delta U$ is finite and
+\begin{equation}\label{eq:cut}
+ \prod_{v\in U}A_v\ =\ X_{\delta U},
+\end{equation}
+since the factors $\sx_e$ for edges with both ends in $U$ cancel. If $\delta U$ and $L$ are finite and $L$ is even, then
+\begin{equation}\label{eq:cutcycle}
+ |\delta U\cap L|\ \text{ is even.}
+\end{equation}
+To see this, add the numbers of edges of $L$ at $v$ over all $v\in U$. The sum is even, edges of $L$ with both ends in $U$
+are counted twice, and those in $\delta U$ once.
+
+\begin{lemma}\label{lem:up}
+Let $T$ be a one-ended spanning tree of $G$ and let $v\in V$.
+\begin{enumerate}
+\item[(a)] \phantomsection\label{def:ev}There is exactly one edge $e(v)$ of $T$ at $v$ with $v\in U_{e(v)}$. The set $U_{e(v)}$ is the disjoint union of
+$\{v\}$ and the sets $U_e$ for the other edges $e$ of $T$ at $v$.
+\item[(b)] \phantomsection\label{def:vk}Let $v_0=v$ and let $v_{k+1}$ be the other end of $e(v_k)$. The sets $U_{e(v_k)}$, $k\ge0$, are strictly
+increasing, and their union is $V$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The graph $T-v$ has finitely many components, one for each edge of $T$ at $v$, and $V$ is infinite, so one of them is
+infinite. Let $e(v)$ be the edge that leads to it. The component of $T-e(v)$ that contains $v$ is then the finite one, so
+$v\in U_{e(v)}$ and all other components of $T-v$ are finite. If $e$ is another edge of $T$ at $v$, it follows that
+$U_e$ is the component of $T-v$ to which $e$ leads. This gives both statements.
+
+(b) By definition $v_{k+1}\notin U_{e(v_k)}$ and $v_{k+1}\in U_{e(v_{k+1})}$. So $e(v_{k+1})\ne e(v_k)$, and by (a) applied
+to $v_{k+1}$ the set $U_{e(v_k)}$ is contained in $U_{e(v_{k+1})}$. The inclusions are strict, and the edges
+$e(v_0),e(v_1),\dots$ are distinct. \phantomsection\label{def:uproof}Let $u\in V$. The path in $T$ from $v$ to $u$ is finite, so it does not use $e(v_k)$ when
+$k$ is large. Then $u$ and $v$ lie in the same component of $T-e(v_k)$, and $v\in U_{e(v_0)}\subset U_{e(v_k)}$, so $u\in U_{e(v_k)}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $P_e$ and $Q_e$ be the elements that \eqref{eq:alpha} assigns to $\sz_e$ and $\sx_e$. By \eqref{eq:cut},
+$P_e=X_{\delta U_e}$ for $e\in T$. All $P_e$ and $Q_e$ are products of matrices $\sx$ only or of matrices $\sz$ only,
+so they are self-adjoint Pauli strings. We use two facts:
+\begin{equation}\label{eq:pivot}
+ T\cap\delta U_e=\{e\}\quad(e\in T),\qquad\qquad C_e\setminus T=\{e\}\quad(e\in E\setminus T).
+\end{equation}
+The first holds because an edge of $T$ other than $e$ has both ends in the same component of $T-e$. The second is the
+definition of $C_e$.
+
+\emph{Commutation relations.} Products of matrices $\sx$ commute with each other, and so do products of matrices $\sz$. The
+remaining pairs are these.
+\begin{itemize}
+\item $X_{\delta U_e}$ and $\sz_{e'}$ with $e,e'\in T$. By \eqref{eq:pivot} they anticommute if $e=e'$ and commute
+otherwise.
+\item $X_{\delta U_e}$ and $Z_{C_{e'}}$ with $e\in T$, $e'\notin T$. They commute by \eqref{eq:cutcycle}.
+\item $Z_{C_e}$ and $\sx_{e'}$ with $e,e'\notin T$. By \eqref{eq:pivot} they anticommute if $e=e'$ and commute otherwise.
+\item $\sz_e$ and $\sx_{e'}$ with $e\in T$, $e'\notin T$. They commute because $e\neq e'$.
+\end{itemize}
+So $P_e$ and $Q_e$ anticommute and all other pairs commute.
+
+\emph{Generation.} The matrices $\sz_e$ with $e\in T$ and $\sx_e$ with $e\notin T$ are among the $Q_e$. For $e\in T$ the
+string $X_{\delta U_e}$ is the product of $\sx_e$ and of matrices $\sx_{e'}$ with $e'\notin T$, by \eqref{eq:pivot}. For $e\notin T$
+the string $Z_{C_e}$ is the product of $\sz_e$ and of matrices $\sz_{e'}$ with $e'\in T$. Solving for $\sx_e$ and $\sz_e$
+shows that every Pauli matrix is a product of elements $P_{e'}$ and $Q_{e'}$. \Cref{lem:ext} gives the automorphism
+$\aT$ and its uniqueness.
+
+\emph{The image of $\cD$.} The algebra $\aT(\cD)$ is generated by the $P_e$, which lie in $\cC_G$. Let $v\in V$. By
+\cref{lem:up}(a) every vertex other than $v$ lies in none or in exactly two of the sets $U_e$ with $e\in T$ and $e\ni v$,
+and $v$ lies in exactly one of them. Hence
+\begin{equation}\label{eq:starprod}
+ A_v\ =\ \prod_{e\in T,\ e\ni v}\ \prod_{u\in U_e}A_u\ =\ \aT\Bigl(\prod_{e\in T,\ e\ni v}\sz_e\Bigr).
+\end{equation}
+\leavevmode\phantomsection\label{def:Lprime}Let $L$ be a finite even set, and let $L'$ be the symmetric difference of $L$ and all $C_e$ with $e\in L\setminus T$. Then $L'$
+is even, and it is contained in $T$ by \eqref{eq:pivot}. A nonempty finite set of edges of a tree has a vertex that lies on
+exactly one of them, so $L'=\emptyset$ and
+\begin{equation}\label{eq:evenprod}
+ Z_L\ =\ \prod_{e\in L\setminus T}Z_{C_e}\ =\ \aT\Bigl(\prod_{e\in L\setminus T}\sz_e\Bigr).
+\end{equation}
+So $\aT(\cD)$ contains the generators of $\cC_G$, and $\aT(\cD)=\cC_G$. The two displayed identities also give
+\eqref{eq:inv}.
+\end{proof}
+
+\section{Lattices, spirals and graphs with one end}\label{sec:lattice}
+
+\leavevmode\phantomsection\label{def:lattice}Let $\ZZ^n$ also denote the graph with vertex set $\ZZ^n$ and edges between $u$ and
+$u+\epsilon_i$, where $\epsilon_1,\dots,\epsilon_n$ are the unit vectors. A \emph{unit square} has the vertices $u$, $u+\epsilon_i$,
+$u+\epsilon_i+\epsilon_j$, $u+\epsilon_j$ with $i\ne j$, and its boundary consists of four edges.
+
+\begin{lemma}\label{lem:squares}
+For $n\ge2$ every finite even set of edges of $\ZZ^n$ is a symmetric difference of boundaries of unit squares.
+\end{lemma}
+\begin{proof}
+Every finite even set is a symmetric difference of edge sets of cycles; for instance, the argument for
+\eqref{eq:evenprod} works for every spanning tree. A cycle is traversed by a closed walk. \phantomsection\label{def:walk}For a walk $w$ let $[w]$ be the
+set of edges that $w$ traverses an odd number of times. If two consecutive steps of $w$ go in directions $\pm\epsilon_i$ and
+$\pm\epsilon_j$ with $i\ne j$ and we exchange them, the walk still has the same ends, and $[w]$ changes by the boundary of a
+unit square. By such exchanges we bring the steps in directions $\pm\epsilon_1$ to the front, then those in directions
+$\pm\epsilon_2$, and so on. The walk is closed, so for each $i$ it has as many steps $+\epsilon_i$ as $-\epsilon_i$. After the exchanges it
+is a succession of $n$ closed walks, each on a line. A closed walk on a line traverses every edge an even number of times.
+So $[w]=\emptyset$ at the end, and at the beginning $[w]$ was a symmetric difference of boundaries of unit squares.
+\end{proof}
+
+Thus $\cC_{\ZZ^2}=\cC$. For $n\ge3$ the algebra $\cC_{\ZZ^n}$ is generated by the star operators and the operators $Z_{\partial f}$ of
+the unit squares $f$. The latter satisfy relations, since the product over the six faces of a cube is $1$, but this does
+not matter: the proof of \cref{thm:main} uses only the generators $Z_{C_e}$ of the group of the $Z_L$ with $L$ even.
+
+\paragraph{The square spiral.} \phantomsection\label{def:spiral}Let $v_0,v_1,v_2,\dots$ be the path in $\ZZ^2$ that starts
+at $(0,0)$ and takes $1$ step to the right, $1$ up, $2$ to the left, $2$ down, $3$ to the right, $3$ up, and so on. \phantomsection\label{def:Rm}The
+vertices $v_0,\dots,v_{m^2-1}$ fill an $m\times m$ square $R_m$, and the next $2m+1$ vertices
+complete an $(m+1)\times(m+1)$ square, so the path visits every vertex exactly once. \phantomsection\label{def:ek}Let $e_k$ be the edge that joins $v_k$ to
+$v_{k+1}$ and let $T=\{e_0,e_1,\dots\}$. The finite component of $T-e_k$ has the vertices $v_0,\dots,v_k$, so $T$ is
+one-ended and
+\begin{equation}\label{eq:spiral}
+ \aT(\sz_{e_k})=A_{v_0}A_{v_1}\cdots A_{v_k},\qquad \aT^{-1}(A_{v_0})=\sz_{e_0},\qquad \aT^{-1}(A_{v_k})=\sz_{e_{k-1}}\sz_{e_k}\quad(k\ge1).
+\end{equation}
+An edge outside $T$ joins some $v_i$ to $v_j$ with $j\ge i+2$, and its cycle runs through $v_i,v_{i+1},\dots,v_j$. The operators
+$\sz_{e_{k-1}}\sz_{e_k}$ are the terms of an Ising chain along the spiral. \Cref{fig:spiral} shows an example of
+each kind of edge. With \cref{lem:squares} and \cref{thm:main} this proves \cref{cor:toric}.
+
+\leavevmode\phantomsection\label{def:faces}The faces give a second chain, on the edges outside $T$. No vertex $v_k$ is joined to two vertices $v_i$ with $i\le k-2$, so we can write $g_1,g_2,\dots$ for the edges
+outside $T$ in the order of their later ends. The first is $g_1=v_0v_3$, and it is the only edge outside $T$ of the face $f_1$ with vertices $v_0,\dots,v_3$. Let
+$m\ge2$. The $2m+1$ vertices that complete $R_m$ to $R_{m+1}$ run beside $v_{m^2-1}$ and then beside the vertices $v_{(m-2)^2},\dots,v_{(m-1)^2}$, which are consecutive on the path. The last edge outside $T$ in
+$R_m$ is $v_{m^2-1}v_{(m-2)^2}$. So each of the $2m-1$ new faces has two edges in $T$, and its other two edges are consecutive in the sequence $g_1,g_2,\dots$. With $f_2,f_3,\dots$ for the new faces in this order, taken for
+$m=2,3,\dots$ in turn, \eqref{eq:inv} gives
+\begin{equation}\label{eq:facechain}
+ \aT^{-1}(B_{f_1})=\sz_{g_1},\qquad \aT^{-1}(B_{f_j})=\sz_{g_{j-1}}\sz_{g_j}\quad(j\ge2).
+\end{equation}
+Thus $\aT^{-1}$ carries the star and face operators to the terms of two Ising chains that have no qubit in common.
+
+\begin{figure}[t]
+\centering
+\newcommand{\spiralpath}{\draw[thin] (0,0)--(1,0)--(1,1)--(-1,1)--(-1,-1)--(2,-1)--(2,2)--(-1.5,2);}
+\begin{tikzpicture}[scale=0.95]
+ \begin{scope}
+  \draw[black!22] (-2.4,-1.5) grid (2.6,2.5);
+  \spiralpath
+  \foreach \x in {-1,0,1}{\draw[line width=2pt,black!50] (\x,1)--(\x,2);}
+  \foreach \x in {0,1}{\draw[line width=2pt,black!50] (\x,0)--(\x,-1);}
+  \foreach \y in {0,1}{\draw[line width=2pt,black!50] (-2,\y)--(-1,\y); \draw[line width=2pt,black!50] (1,\y)--(2,\y);}
+  \draw[line width=2.8pt] (-1,0)--(-1,-1);
+  \foreach \x/\y/\n in {0/0/0,1/0/1,1/1/2,0/1/3,-1/1/4,-1/0/5}{\fill (\x,\y) circle (2.2pt); \node[font=\scriptsize,fill=white,inner sep=1pt] at (\x+0.25,\y+0.24) {$v_{\n}$};}
+  \draw[fill=white] (-1,-1) circle (2.2pt); \node[font=\scriptsize,fill=white,inner sep=1pt] at (-0.72,-1.24) {$v_6$};
+  \node[font=\scriptsize,fill=white,inner sep=1pt] at (-1.3,-0.5) {$e_5$};
+  \node[font=\footnotesize] at (0.1,-2.1) {(a) $\aT(\sz_{e_5})=A_{v_0}\cdots A_{v_5}$};
+ \end{scope}
+ \begin{scope}[xshift=7.2cm]
+  \draw[black!22] (-2.4,-1.5) grid (2.6,2.5);
+  \spiralpath
+  \draw[line width=2pt,black!50] (0,0)--(1,0)--(1,1)--(-1,1)--(-1,0);
+  \draw[line width=2.8pt,dash pattern=on 4pt off 2pt] (-1,0)--(0,0);
+  \foreach \x/\y/\n in {0/0/0,1/0/1,1/1/2,0/1/3,-1/1/4,-1/0/5}{\fill (\x,\y) circle (2.2pt); \node[font=\scriptsize,fill=white,inner sep=1pt] at (\x+0.25,\y+0.24) {$v_{\n}$};}
+  \node[font=\scriptsize,fill=white,inner sep=1pt] at (-0.5,-0.27) {$e$};
+  \node[font=\footnotesize] at (0.1,-2.1) {(b) $\aT(\sz_e)=Z_{C_e}$ for $e=v_0v_5$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The square spiral (thin line). (a) The product of the first six stars is the product of $\sx$ over the ten thick
+edges. The edge $e_5$ is the only one of them on the spiral. (b) The edge $e$ from $v_5$ to $v_0$ is not on the spiral,
+and it closes a cycle with $e_0,\dots,e_4$.}
+\label{fig:spiral}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:which}]
+(a)$\Rightarrow$(b). \phantomsection\label{def:layers}We construct finite sets $\emptyset=K_0\subset K_1\subset K_2\subset\cdots$ with union $V$ such that every $G-K_m$ is
+connected, every layer $\Lambda_m=K_m\setminus K_{m-1}$ with $m\ge1$ is nonempty and spans a connected subgraph, and some edge
+$g_m$ joins $\Lambda_m$ to $\Lambda_{m+1}$. Fix an enumeration of $V$. Suppose that $K_0,\dots,K_{m-1}$ are given. If $m\ge2$, then
+$G-K_{m-2}$ is connected and its vertex set is the union of the nonempty sets $\Lambda_{m-1}$ and $V\setminus K_{m-1}$, so some vertex $u$ of
+$V\setminus K_{m-1}$ is adjacent to $\Lambda_{m-1}$. \phantomsection\label{def:ulat}If $m=1$ let $u$ be any vertex. Let $M$ be the vertex set of a path in $G-K_{m-1}$ from $u$
+to the first vertex of the enumeration that is not in $K_{m-1}$. Let $K_m$ be the union of $K_{m-1}$, $M$ and all finite
+components of $G-(K_{m-1}\cup M)$. There are finitely many components, because each contains a neighbour of the finite set
+$K_{m-1}\cup M$. So $K_m$ is finite, and $G-K_m$ is connected because $G$ has one end. Each of the finite components added is
+adjacent to $M$, because $G-K_{m-1}$ is connected. So $\Lambda_m$ spans a connected subgraph. The enumeration ensures that the union
+of the $K_m$ is $V$.
+
+\leavevmode\phantomsection\label{def:tm}Choose a spanning tree $t_m$ of the subgraph spanned by $\Lambda_m$ for each $m\ge1$, and let $T$ consist of the edges of all $t_m$ and all $g_m$. Then
+$T$ is a spanning tree of $G$. Removing $g_m$ leaves the finite component with vertex set $K_m$. If an edge of $t_m$ is
+removed, then one component contains the end of $g_m$ in $\Lambda_m$ and all later layers, so the other component lies in $K_m$.
+Hence $T$ is one-ended.
+
+(b)$\Rightarrow$(c) is \cref{thm:main}, and (c)$\Rightarrow$(d) holds because $\cD$ is maximal abelian by \cref{lem:D}.
+
+(d)$\Rightarrow$(a). \phantomsection\label{def:YY}If $W\subset V$ is finite, then $G-W$ has finitely many components, so at least one is infinite. Suppose that
+two components $Y$ and $Y'$ of some $G-W$ are infinite. The set $\delta Y$ is finite, since each of its edges has an end in $W$. By
+\eqref{eq:cutcycle} the string $X_{\delta Y}$ commutes with $Z_L$ for every finite even set $L$, and it commutes with all star
+operators. So it commutes with $\cC_G$. We show that it is not in $\cC_G$, which contradicts (d). By \eqref{eq:mult} and
+\eqref{eq:cut}, $\cC_G$ is the closed linear span of the strings $X_{\delta U}Z_L$ with $U\subset V$ finite and $L$ finite and even. If
+$X_{\delta Y}$ is none of these, it is orthogonal to all of them for $\tau$, hence to $\cC_G$, and as $\tau(X_{\delta Y}^2)=1$ it is not in $\cC_G$. So
+it is enough to show that $\delta Y\ne\delta U$ for all finite $U$. If $\delta Y=\delta U$, then the set $Y\triangle U$ has
+$\delta(Y\triangle U)=\emptyset$. As $G$ is connected, $Y\triangle U$ is empty or equal to $V$. In the first case $Y=U$ is finite. In
+the second case $U=V\setminus Y$ contains $Y'$. Both are impossible.
+
+The last statement follows from (c) and \cref{lem:D}, since an automorphism maps $C^*$-diagonals to $C^*$-diagonals.
+\end{proof}
+
+For $\ZZ^n$ with $n\ge2$ one can take for $K_m$ the cube of points whose coordinates have absolute value less than $m$.
+Its layers are connected. This gives one-ended spanning trees of $\ZZ^n$ and automorphisms with
+$\aT(\cD)=\cC_{\ZZ^n}$.
+
+\begin{remark}\label{rem:ends}
+If $G$ has more than one end, then $\cC_G$ is not maximal abelian, but there is a similar statement for a larger algebra. Let $\mathcal S$ consist of the strings $X_{\delta U}Z_L$ with $U\subset V$, $\delta U$
+finite, and $L$ finite and even. The set $U$ may be infinite. By \eqref{eq:cutcycle} these strings commute. If $X_KZ_L$ commutes with all of them, then $L$ meets the edge set of every star in an even number of edges, so $L$ is even; and $K$ meets every
+cycle in an even number of edges, so $K=\delta U$ for some $U$. Hence $\mathcal S$ is a maximal commuting set, and it is generated by strings of the forms $X_K$ and $Z_L$. Let $\lambda$ and $S_e$ be as in \cref{lem:lines} and let
+$T=\{e\in E:\lambda(e)=\sz_e\}$. If $T$ contained a cycle with edge set $C$, then $Z_C$ would be an element of $\mathcal S$ other than $1$ with all entries in $\{1,\lambda(e)\}$, against \cref{lem:lines}. For $e\notin T$ the string $S_e=Z_L$ has $L\setminus T=\{e\}$ with $L$ even, so the
+ends of $e$ are joined by a path in $T$. Hence $T$ is a spanning tree. For $e\in T$ the string $S_e=X_{\delta U}$ has $T\cap\delta U=\{e\}$, so $\delta U$ is the set $\delta_e$ of edges of $G$ between the two components of $T-e$. We see
+that every infinite, connected, locally finite graph has a spanning tree $T$ for which all the sets $\delta_e$, $e\in T$, are finite. The normal spanning trees of Jung~\cite{Jun69} have this property too. For such a tree \eqref{eq:alpha}, with $X_{\delta_e}$ in place of
+$\prod_{v\in U_e}A_v$, defines an automorphism, by the proof of \cref{thm:main}, and it maps $\cD$ onto $C^*(\mathcal S)$ by the second statement of \cref{lem:lines}.
+\end{remark}
+
+\begin{remark}\label{rem:verify}
+Five scripts check the constructions on finite examples in exact arithmetic. The script \texttt{code/verify\_graph\_form.py} carries out the steps of \cref{lem:lines} for random maximal commuting sets on at most $8$ sites
+with $d=2,3,5$, for the sliding $XYZ$ state on the first sites, and for the toric code on a block of the lattice. The script
+\texttt{code/verify\_squarefree.py} does the same for $100$ random maximal commuting sets on at most $6$ sites with $d=6,10,15,30$, by the argument in the proof of
+\cref{prop:prime}(a). The script \texttt{code/verify\_layers.py} factors $25$ random invertible matrices of size $48$ over the field with two elements as in \cref{lem:two,lem:sym} and confirms \eqref{eq:nine}. The script
+\texttt{code/verify\_spiral\_faces.py} confirms the statements before \eqref{eq:facechain} for $1444$ faces. The script \texttt{code/verify\_tree\_automorphism.py} checks the formulas of \cref{thm:main} for the spiral
+through $10\times10$ vertices, for a random one-ended tree on the points of $\ZZ^2$ with coordinates of absolute value at most
+$4$, and for one on the points of $\ZZ^3$ with coordinates of absolute value at most $2$. For the edges $e(v)$ with $v$ in these sets and all other edges
+inside them it confirms the commutation relations, \eqref{eq:starprod}, \eqref{eq:evenprod} for the boundaries of all unit
+squares, and \cref{prop:circuit}. It repeats all but the last check for the maps of \cref{prop:qudit} with $d=3,4,6$. If the product over
+$U_e$ is replaced by a single star, or if the signs in \cref{sec:qudit} are omitted for $d=3$, it finds wrong commutation relations.
+\end{remark}
+
+\section{The graph of the toric code}\label{sec:circuit}
+
+\leavevmode\phantomsection\label{def:GammaT}We make \cref{thm:graph} explicit for the maximal commuting set of all strings $X_{\delta U}Z_L$ with $U\subset V$ finite and $L$ even, when $G$ has one end. Given a one-ended spanning tree $T$ of $G$, let
+$\Gamma_T$ be the graph with vertex set $E$ in which
+$e\in T$ and $e'\in E\setminus T$ are adjacent if $e\in C_{e'}$, and which has no other edges. The path in $T$ between the ends
+of $e'$ contains $e$ exactly when these ends lie in different components of $T-e$. So
+\begin{equation}\label{eq:dual}
+ e\in C_{e'}\ \Longleftrightarrow\ e'\in\delta U_e,\qquad \Gamma_T(e)=\delta U_e\setminus\{e\}\ (e\in T),\qquad
+ \Gamma_T(e')=C_{e'}\setminus\{e'\}\ (e'\in E\setminus T),
+\end{equation}
+and every vertex of $\Gamma_T$ has finitely many neighbours.
+
+\begin{proposition}\label{prop:circuit}
+Let $N=E\setminus T$\phantomsection\label{def:N}. Then $\aT=\hd_N\circ\cz_{\Gamma_T}\circ\hd_E$ and $\aT^{-1}=\hd_E\circ\cz_{\Gamma_T}\circ\hd_N$.
+\end{proposition}
+\begin{proof}
+\leavevmode\phantomsection\label{def:beta}Let $\beta=\hd_N\circ\cz_{\Gamma_T}\circ\hd_E$. For $e\in T$, \eqref{eq:cz} and \eqref{eq:dual} give
+\[
+ \beta(\sz_e)=\hd_N\bigl(\sx_e\,Z_{\delta U_e\setminus\{e\}}\bigr)=X_{\delta U_e},\qquad \beta(\sx_e)=\hd_N(\sz_e)=\sz_e,
+\]
+since $\delta U_e\setminus\{e\}\subset N$. For $e\in N$ they give
+\[
+ \beta(\sz_e)=\hd_N\bigl(\sx_e\,Z_{C_e\setminus\{e\}}\bigr)=Z_{C_e},\qquad \beta(\sx_e)=\hd_N(\sz_e)=\sx_e,
+\]
+since $C_e\setminus\{e\}\subset T$. These are the values \eqref{eq:alpha}, so $\beta=\aT$ by the uniqueness in \cref{thm:main}. The formula for the inverse follows because the three factors are
+their own inverses.
+\end{proof}
+
+The second formula gives the preimages of all Pauli matrices. For $e\in T$ they are $\aT^{-1}(\sz_e)=\sx_e$ and
+$\aT^{-1}(\sx_e)=\sz_eX_{\delta U_e\setminus\{e\}}$, and for $e\in N$ they are $\aT^{-1}(\sx_e)=\sx_e$ and
+$\aT^{-1}(\sz_e)=\sz_eX_{C_e\setminus\{e\}}$.
+
+\begin{remark}\label{rem:graphstate}
+\leavevmode\phantomsection\label{def:omega0}Let $\omega_0$ be the state of $\cA$ with value $1$ at all $A_v$ and all $Z_L$ with $L$ even. For the square
+lattice it is the ground state of the toric code in which all star and face operators have the value $1$. It is unique,
+because by \eqref{eq:alpha} the state $\pi=\omega_0\circ\aT$ has $\pi(\sz_e)=1$ for all $e$, and \cref{lem:D} applies. By
+\cref{prop:circuit}, $\omega_0\circ\hd_N=\pi\circ\hd_E\circ\cz_{\Gamma_T}$, and this state has the value $1$ at every string
+$\sx_eZ_{\Gamma_T(e)}$. So $\omega_0\circ\hd_N$ is the graph state of $\Gamma_T$. For finite
+surface codes this is the theorem of Lang and B\"uchler~\cite[Theorem~1]{LB12}.
+\end{remark}
+
+\section{Locality}\label{sec:local}
+
+The proof of \cref{thm:local} compares two states of $\cA$ whose values at the generators of $\cC_G$ differ only at $A_v$.
+If the theorem failed, their compositions with $\alpha$ would agree on all qubits outside a finite set. The products of the
+stars over the sets $U_{e(v_k)}$ of \cref{lem:up}(b) distinguish the two states and move out of every finite set, and this
+excludes it.
+
+\begin{proof}[Proof of \cref{thm:local}]
+The distance is at most $1$ for every $F$, so we have to find infinitely many $e$ for which it is not less than $1$. By \cref{thm:which} there is a one-ended spanning tree $T$. Let $\aT$ be the automorphism of \cref{thm:main}.
+
+\emph{Two states.} \phantomsection\label{def:states}We use two states $\omega_0$ and $\omega_1$ of $\cA$ that are multiplicative on
+$\cC_G$. The state $\omega_0$ has the value $1$ at all $A_u$ and all $Z_L$ with $L$ finite and even. The state $\omega_1$ has the same values,
+except that $\omega_1(A_v)=-1$. They exist: a character of $\cD$ may have any values $\pm1$ at the $\sz_e$, so there is a character of $\cC_G=\aT(\cD)$ with
+any prescribed values $\pm1$ at the generators $\aT(\sz_e)$. For $\omega_1$ prescribe $-1$ at $\aT(\sz_e)$ if $e\in T$ and $v\in U_e$, and $1$
+otherwise. By \eqref{eq:starprod} and \cref{lem:up}(a) the value at $A_u$ is then $-1$ if $u=v$ and $1$ if $u\neq v$, and by
+\eqref{eq:evenprod} the value at $Z_L$ is $1$. For $\omega_0$ prescribe $1$ everywhere. Extend these characters to states of $\cA$.
+
+\emph{Operators supported in $F$.} Let $F\subset E$ be a finite set that $v$ escapes. We claim that
+\begin{equation}\label{eq:agree}
+ \omega_0(c)=\omega_1(c)\qquad\text{for } c\in\mathcal E(\cA_F),\quad\text{where } \mathcal E=\aT\circ\mathcal E_{\cD}\circ\aT^{-1}\colon\cA\to\cC_G .
+\end{equation}
+The automorphism $\aT$ permutes the Pauli strings up to sign, and it maps the strings $Z_L$ onto the strings of the form
+$X_{\delta U}Z_L$ with $U$ finite and $L$ even, up to sign. So $\mathcal E$ fixes the strings of this form and maps all others to $0$, and $\mathcal E(\cA_F)$ is
+spanned by the strings $X_{\delta U}Z_L$ of this form with $\delta U,L\subset F$. Consider one of them. An infinite path from $v$ that avoids $F$
+uses no edge of $\delta U$, so its vertices are all in $U$ or all outside $U$. There are infinitely many, and $U$ is finite, so $v\notin U$. Hence
+$\omega_0$ and $\omega_1$ both have the value $1$ at $X_{\delta U}Z_L=\prod_{u\in U}A_u\cdot Z_L$. This proves \eqref{eq:agree}. See \cref{fig:escape}.
+
+\emph{Comparison on $\cD$.} \phantomsection\label{def:phi01}Let $\varphi_0=\omega_0\circ\alpha$ and $\varphi_1=\omega_1\circ\alpha$. Since $\alpha(\cD)=\cC_G$, both are multiplicative on $\cD$, so their
+values at every $\sz_e$ are $1$ or $-1$. Let $e$ be an edge for which there are a finite set $F$ that $v$ escapes and an element
+$b\in\cA_F$ with $\|\alpha(\sz_e)-b\|<1$. The map $\mathcal E$ has norm one and fixes $\alpha(\sz_e)\in\cC_G$, so $c=\mathcal E(b)$ satisfies
+$\|\alpha(\sz_e)-c\|<1$. By \eqref{eq:agree},
+\[
+ |\varphi_0(\sz_e)-\varphi_1(\sz_e)|\ \le\ |\omega_0(\alpha(\sz_e)-c)|+|\omega_1(\alpha(\sz_e)-c)|\ <\ 2 ,
+\]
+so $\varphi_0(\sz_e)=\varphi_1(\sz_e)$.
+
+Suppose now that the theorem is false. Then the last conclusion holds for all $e$ outside a finite set $M\subset E$. By \eqref{eq:char} the
+states $\varphi_0$ and $\varphi_1$ agree on every Pauli string supported in $E\setminus M$, \phantomsection\label{def:AM}hence on the $C^*$-algebra $\cA_{E\setminus M}$ generated by the
+$\sx_e$ and $\sz_e$ with $e\notin M$.
+
+\emph{A sequence that detects $v$.} \phantomsection\label{def:path}Let $v_0=v,v_1,v_2,\dots$ be as in \cref{lem:up}(b), put $U_k=U_{e(v_k)}$ and
+$s_k=\prod_{u\in U_k}A_u=X_{\delta U_k}$. The sets $U_k$ increase to $V$. So for every edge $e$ both ends lie in $U_k$ when $k$ is large, and
+then $e\notin\delta U_k$. Hence each element of $\bigcup_F\cA_F$ commutes with $s_k$ for all large $k$, and \phantomsection\label{def:sk}by approximation
+$\|[s_k,a]\|\to0$ for every $a\in\cA$, where $[a,b]=ab-ba$. The unitaries $w_k=\alpha^{-1}(s_k)$ then satisfy
+$\|[w_k,a]\|=\|[s_k,\alpha(a)]\|\to0$ for every $a\in\cA$.
+
+\leavevmode\phantomsection\label{def:Phi}Let $\Phi(a)$ be the average of $PaP^*$ over the $4^{|M|}$ Pauli strings $P$ supported in $M$. If $a=X_KZ_L$, then $\Phi(a)=a$ if
+$K,L\subset E\setminus M$, and otherwise $\Phi(a)=0$, because half of the strings $P$ anticommute with $a$. So $\Phi$ maps $\cA$ into $\cA_{E\setminus M}$. Moreover
+$\|\Phi(w_k)-w_k\|\le\max_P\|[P,w_k]\|\to0$. As $\varphi_0=\varphi_1$ on $\cA_{E\setminus M}$, it follows that $\varphi_0(w_k)-\varphi_1(w_k)\to0$. But
+$\varphi_0(w_k)=\omega_0(s_k)=1$, and $\varphi_1(w_k)=\omega_1(s_k)=-1$ because $v\in U_k$ for all $k$. This is a contradiction.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \draw[black!22] (-1.5,-1.5) grid (8.5,3.5);
+  \draw[densely dotted,thick] (1.7,-0.3) rectangle (6.3,3.3);
+  \node[font=\footnotesize,fill=white,inner sep=1.5pt] at (6.75,2.5) {$F$};
+  \foreach \x in {3,4}{\draw[line width=2pt,black!50] (\x,2)--(\x,3); \draw[line width=2pt,black!50] (\x,1)--(\x,0);}
+  \foreach \y in {1,2}{\draw[line width=2pt,black!50] (2,\y)--(3,\y); \draw[line width=2pt,black!50] (4,\y)--(5,\y);}
+  \foreach \x/\y in {3/1,4/1,3/2,4/2}{\fill (\x,\y) circle (2.4pt);}
+  \node[font=\footnotesize,fill=white,inner sep=1pt] at (3.5,1.5) {$U$};
+  \fill (0,1) circle (2.8pt); \node[font=\footnotesize,fill=white,inner sep=1pt] at (0.28,1.3) {$v$};
+  \draw[line width=1.6pt,->] (0,1)--(0,0)--(-1,0)--(-1,-1)--(-1,-1.7);
+\end{tikzpicture}
+\caption{The step \eqref{eq:agree}. The set $F$ consists of the edges in the dotted box. A product of stars supported in $F$ is
+$X_{\delta U}$ (thick edges) for a finite set $U$ (the four marked vertices in the box) whose boundary $\delta U$ lies in $F$. The infinite path from $v$ avoids
+$F$, so $v$ is not in $U$, and the operator does not detect a change of sign of $A_v$.}
+\label{fig:escape}
+\end{figure}
+
+The hypothesis that $v$ escapes $F$ cannot be dropped. If $G$ is the path with vertices $0,1,2,\dots$, then $T=G$ is one-ended, there are
+no cycles, and $\aT(\sz_e)=\sx_e$ for every edge $e$.
+
+\leavevmode\phantomsection\label{def:ball}For the lattice $\ZZ^n$ let $B(e,r)$ be the finite set of edges that have an end at graph distance at most $r$ from an end of
+$e$.
+
+\begin{corollary}\label{cor:local}
+Let $n\ge2$ and let $\alpha$ be an automorphism of $\cA$ with $\alpha(\cD)=\cC_{\ZZ^n}$.
+\begin{enumerate}
+\item[(a)] For no $r\ge0$ is it true that $\dist(\alpha(\sz_e),\cA_{B(e,r)})<1$ for all but finitely many edges $e$.
+\item[(b)] \phantomsection\label{def:H}Let $H$ be a subgroup of finite index in $\ZZ^n$. Then $\alpha$ does not commute with all translations by elements of $H$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\leavevmode\phantomsection\label{def:uloc}(a) Let $v=0$ and let $u$ be an end of $e$. The ends of the edges in $B(e,r)$ have graph distance at most $r+2$ from $u$. Suppose that
+$|u_i|>r+2$ for some coordinate $u_i$ of $u$. The infinite path from $0$ along the $i$-th axis, in the direction opposite to the sign of $u_i$, stays at distance more than
+$r+2$ from $u$. So it uses no edge of $B(e,r)$, and $0$ escapes $B(e,r)$. This holds for all but finitely many $e$. If (a) failed for some $r$, then for all but finitely many
+$e$ there would be a finite set $F$ that $0$ escapes with $\dist(\alpha(\sz_e),\cA_F)<1$, against \cref{thm:local}.
+
+(b) Suppose that $\alpha$ commutes with the translations by $H$. These have finitely many orbits on the set of edges. For each edge $e$ there is $r$ with
+$\dist(\alpha(\sz_e),\cA_{B(e,r)})<1$, since $\bigcup_F\cA_F$ is dense. Choose $r$ large enough for one edge in each orbit. \phantomsection\label{def:h}The
+translation by $h\in H$ carries $\sz_e$ to $\sz_{e+h}$ and $\cA_{B(e,r)}$ to $\cA_{B(e+h,r)}$, so the inequality holds for all $e$. This contradicts (a).
+\end{proof}
+
+\Cref{cor:local}(a) excludes every automorphism of finite range, that is, with $\alpha(\cA_{\{e\}})\subset\cA_{B(e,r)}$ for all $e$ and some
+fixed $r$. By the Lieb--Robinson bounds recalled in \cite[Section~2]{NO22} it also excludes automorphisms generated by
+interactions of finite range and bounded strength. On $\ZZ^2$ the conclusion for these follows as well from \cite{Naa11,NO22}: if
+$\alpha(\cD)=\cC$, then $\omega_0\circ\alpha$ has the values $\pm1$ at all $\sz_e$, so it is a product state, whereas
+\cite[Remark~4.6]{NO22} explains that the sectors of the toric code prevent local operations from turning the ground state into
+a product state.
+
+On $\ZZ^2$ the range has to grow in proportion to the distance from the origin for infinitely many edges, and this growth is enough. The proof of
+\cref{cor:local}(a) shows that for infinitely many edges $e$ one has $\dist(\alpha(\sz_e),\cA_{B(e,r)})=1$ whenever $r+2$ is less than the largest
+absolute value of a coordinate of an end of $e$. For the spiral, let $e=e_k$ or let $e\notin T$ join $v_i$ to $v_k$ with $i<k$, and let $(m-1)^2\le k<m^2$. All edges in
+$\delta U_e$ or $C_e$ have an end in the square $R_m$, which contains $v_k$, so $\aT(\sz_e)$ and $\aT(\sx_e)$ lie in $\cA_{B(e,2m)}$. The vertex
+$v_k$ lies in $R_m$ but not in $R_{m-1}$, so it has a coordinate of absolute value $\lfloor m/2\rfloor$.
+
+\section{Qudits}\label{sec:qudit}
+
+\leavevmode\phantomsection\label{def:qudit}Let $d\ge2$ be an integer and $\zeta=e^{2\pi i/d}$. Let $X$ and $Z$ be the unitary matrices in $M_d(\mathbb{C})$ with
+$Xb_j=b_{j+1}$ and $Zb_j=\zeta^jb_j$ for the standard basis $(b_j)_{j\in\ZZ/d}$. Then $X^d=Z^d=1$ and $ZX=\zeta XZ$. \phantomsection\label{def:qalg}Let $\cA^{(d)}$ be the completion of
+$\bigcup_F\bigotimes_{e\in F}M_d(\mathbb{C})$, and let $X_e,Z_e$ be the matrices $X,Z$ at the edge $e$. \phantomsection\label{def:qexp}For a function $c\colon E\to\ZZ/d$ with finite support put
+$X^c=\prod_eX_e^{c(e)}$ and $Z^c=\prod_eZ_e^{c(e)}$. The elements $X^aZ^c$ with $a,c$ supported in $F$ form a basis of the algebra of $F$, and
+\begin{equation}\label{eq:qcomm}
+ Z^cX^a\ =\ \zeta^{\sum_ec(e)a(e)}\,X^aZ^c .
+\end{equation}
+
+\leavevmode\phantomsection\label{def:orient}Fix an orientation of every edge $e$, from its tail $o(e)$ to its head $t(e)$. For a function $c$ as above let
+$\partial c(v)=\sum_{t(e)=v}c(e)-\sum_{o(e)=v}c(e)$, and call $c$ \emph{closed}\phantomsection\label{def:closed} if $\partial c=0$. Put
+\begin{equation}\label{eq:qstar}
+ A_v=\prod_{t(e)=v}X_e\prod_{o(e)=v}X_e^{-1},\qquad \cD^{(d)}=C^*(Z_e:e\in E),\qquad
+ \cC^{(d)}_G=C^*(A_v,\,Z^c:\ v\in V,\ c\text{ closed}).
+\end{equation}
+By \eqref{eq:qcomm}, $Z^cA_v=\zeta^{\partial c(v)}A_vZ^c$, so $\cC_G^{(d)}$ is commutative. For $d=2$ the orientation plays no role, and these are the
+algebras of \cref{sec:intro}.
+
+\leavevmode\phantomsection\label{def:signs}Let $T$ be a one-ended spanning tree of $G$. For $e\in T$ let $\eta(e)=1$ if $t(e)\in U_e$ and $\eta(e)=-1$ if $o(e)\in U_e$. For $e\in E\setminus T$ let
+$c_e$ be the function with support $C_e$ that is $1$ at the edges of $C_e$ which are traversed from tail to head when one goes around
+$C_e$ in the direction of $e$, and $-1$ at the other edges of $C_e$. It is closed, and $c_e(e)=1$.
+
+\begin{proposition}\label{prop:qudit}
+There is a unique $*$-automorphism $\aT^{(d)}$ of $\cA^{(d)}$ with
+\begin{equation}\label{eq:qalpha}
+ \begin{aligned}
+ \aT^{(d)}(Z_e)&=\Bigl(\prod_{v\in U_e}A_v\Bigr)^{\eta(e)}, &\qquad \aT^{(d)}(X_e)&=Z_e^{-1} &&(e\in T),\\
+ \aT^{(d)}(Z_e)&=Z^{c_e}, &\qquad \aT^{(d)}(X_e)&=X_e &&(e\in E\setminus T).
+ \end{aligned}
+\end{equation}
+It satisfies $\aT^{(d)}(\cD^{(d)})=\cC_G^{(d)}$.
+\end{proposition}
+\begin{proof}
+\leavevmode\phantomsection\label{def:PQq}Let $P_e$ and $Q_e$ be the elements assigned to $Z_e$ and $X_e$. For finite $U\subset V$ we have $\prod_{v\in U}A_v=X^a$, where $a(e)=1$ if only the head of $e$
+lies in $U$, $a(e)=-1$ if only the tail does, and $a(e)=0$ otherwise. So for $e\in T$
+\begin{equation}\label{eq:qP}
+ P_e=X^{a_e}\quad\text{with}\quad a_e(e)=1,\quad a_e(e')=0\ \text{ for } e'\in T\setminus\{e\},\quad a_e(e')\in\{0,1,-1\}\ \text{ for } e'\notin T .
+\end{equation}
+
+\emph{Commutation relations.} All $P_e,Q_e$ are unitaries whose $d$-th power is $1$. Two of them that are both products of powers of the $X_{e'}$, or both of powers of the
+$Z_{e'}$, commute. For $e,e'\in T$, \eqref{eq:qP} gives $P_eQ_{e'}=Q_{e'}P_e$ if $e\neq e'$, and $P_eQ_e=X^{a_e}Z_e^{-1}=\zeta Z_e^{-1}X^{a_e}=\zeta Q_eP_e$. For
+$e\in T$ and $e'\notin T$ the element $P_e$ is a product of operators $A_v^{\pm1}$, which commute with $P_{e'}=Z^{c_{e'}}$ because $c_{e'}$ is closed, and $Q_e=Z_e^{-1}$ commutes
+with $Q_{e'}=X_{e'}$. For $e,e'\notin T$ we have $c_e(e')=1$ if $e=e'$ and $c_e(e')=0$ otherwise, so $P_eQ_e=\zeta Q_eP_e$ and $P_eQ_{e'}=Q_{e'}P_e$ if
+$e\neq e'$. These are the relations satisfied by the $Z_e$ and $X_e$.
+
+\emph{The automorphism.} The products and adjoints of the basis elements $X^aZ^c$ are determined by these relations. So the linear map with
+$X^aZ^c\mapsto\prod_eQ_e^{a(e)}\prod_eP_e^{c(e)}$ is a unital $*$-homomorphism on the algebra of every finite $F$. This algebra is a full matrix algebra, hence
+simple, and as in \cref{lem:ext} we obtain an isometric $*$-homomorphism $\aT^{(d)}\colon\cA^{(d)}\to\cA^{(d)}$. Its range contains $Z_e$ for $e\in T$ and $X_e$ for
+$e\notin T$. By \eqref{eq:qP} it contains $X_e$ for $e\in T$, since $P_e$ is the product of $X_e$ and of powers of $X_{e'}$ with $e'\notin T$. It contains $Z_e$ for $e\notin T$, since
+$Z^{c_e}$ is the product of $Z_e$ and of powers of $Z_{e'}$ with $e'\in T$. So $\aT^{(d)}$ is onto. It is unique because the $X_e$ and $Z_e$ generate $\cA^{(d)}$.
+
+\emph{The image of $\cD^{(d)}$.} The $P_e$ lie in $\cC_G^{(d)}$. By \cref{lem:up}(a), $A_v$ is the product of $\prod_{u\in U_{e(v)}}A_u$ and of the inverses of
+$\prod_{u\in U_e}A_u$ for the other edges $e$ of $T$ at $v$. Each of these products is $P_e$ or $P_e^{-1}$, so $A_v$ lies in the image of $\cD^{(d)}$. If $c$ is closed, then
+$c'=c-\sum_{e\notin T}c(e)c_e$ is closed and has finite support in $T$. If the support were not empty, some vertex $v$ would lie on exactly one of its edges $e$, and
+$\partial c'(v)=\pm c'(e)\neq0$. So $c'=0$ and $Z^c=\prod_{e\notin T}P_e^{c(e)}$ lies in the image.
+\end{proof}
+
+For $\ZZ^n$ the group of closed functions is generated by the boundaries of unit squares, traversed in one direction. \phantomsection\label{def:signedw}The proof is that of \cref{lem:squares}, with $[w](e)$ the
+number modulo $d$ of times $w$ traverses $e$ from tail to head minus the number of times it traverses $e$ from head to tail; a closed walk on a line has $[w]=0$. So
+$\cC_{\ZZ^2}^{(d)}$ is generated by the star and face operators of the $\ZZ/d$ toric code.
+
+\begin{remark}\label{rem:abelian}
+\leavevmode\phantomsection\label{def:Pi}Let $\Pi=\ZZ/d_1\times\dots\times\ZZ/d_l$ be a finite abelian group. The abelian Kitaev model of $\Pi$ has the space $\ell^2(\Pi)=\bigotimes_i\ell^2(\ZZ/d_i)$ at each edge, and
+its star and face operators, as defined in \cite[equation~(2.3)]{PP26b}, are products over $i$ of powers of the star and face operators for $\ZZ/d_i$. The tensor product of the automorphisms
+$\aT^{(d_i)}$ therefore carries the canonical diagonal onto the algebra generated by the star and face operators of the model.
+\end{remark}
+
+\leavevmode\phantomsection\label{def:qstring}In the next proposition a \emph{string} is an element $X^aZ^c$ of $\cA^{(d)}$, and maximal commuting sets and their generators are defined as in \cref{sec:intro}.
+
+For finitely many qudits the graph form for prime and for squarefree $d$ is stated by Looi and Griffiths~\cite[Section~II.E]{LG11}, and for one
+qudit with $d=4$ the example in (b) is in Hostens, Dehaene and De Moor~\cite[Section~V.A]{HDD05}.
+
+\begin{proposition}\label{prop:prime}
+\begin{enumerate}
+\item[(a)] \phantomsection\label{def:Rq}Let $d$ be squarefree and let $\mathcal S$ be a maximal commuting set of strings. There are a symmetric matrix $R$ over $\ZZ/d$ with rows $R_e$, $e\in E$, that have finite support and $R_e(e)=0$, and an automorphism $\kappa$ of
+$\cA^{(d)}$ that maps the matrix algebra at every $e\in E$ onto itself and strings to multiples of strings, such that the elements $\kappa(X_eZ^{R_e})$ are strings in $\mathcal S$ up to scalars and generate $\mathcal S$.
+\item[(b)] \phantomsection\label{def:pq}Let $d$ be divisible by $p^2$ for a prime $p$. There is a maximal commuting set of strings for which the conclusion of \textup{(a)} is false.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) The entry of $P=X^aZ^c$ at $e$ is now the vector $P(e)=(a(e),c(e))$ in $(\ZZ/d)^2$, and the entries determine $P$. \phantomsection\label{def:formd}Let $\langle(a,c),(a',c')\rangle=ca'-ac'$. By \eqref{eq:qcomm}, $P$ and $P'$ commute if and only if
+$\sum_e\langle P(e),P'(e)\rangle=0$. We first show that there are vectors $\lambda(e)\in(\ZZ/d)^2$ and strings $S_e\in\mathcal S$, for all $e\in E$, such that the $S_e$ generate $\mathcal S$ and
+\begin{equation}\label{eq:qgen}
+ \langle\lambda(e),S_e(e)\rangle=1,\qquad S_e(f)\in(\ZZ/d)\,\lambda(f)\quad\text{for all } f\in E\setminus\{e\}.
+\end{equation}
+
+\emph{Prime $d$.} We follow the proof of \cref{lem:lines}. Now $\ZZ/d$ is a field, and two vectors of the plane $(\ZZ/d)^2$ have $\langle\cdot,\cdot\rangle=0$ exactly if they lie on a common line through $0$. We choose a nonzero vector $\lambda(e)$ for every $e$ and use the line spanned by $\lambda(e)$ in place of $\{1,\lambda(e)\}$. A
+string is flat on $A$ if $P(f)$ is on the line of $\lambda(f)$ for all $f\in A$, and good sets are defined as before.
+
+Step (i): if two different lines failed at $e$, there would be $P,P'\in\mathcal S$ with $\langle P(f),P'(f)\rangle=0$ for $f\neq e$ and $\langle P(e),P'(e)\rangle\ne0$, which is impossible. Step (ii): put $\ell_f(P)=\langle\lambda(f),P(f)\rangle$. If the linear map $P\mapsto(\ell_f(P))_{f\in A}$ is not onto $(\ZZ/d)^A$, \phantomsection\label{def:nf}there are
+numbers $n_f\in\ZZ/d$, not all zero, with $\sum_fn_f\ell_f(P)=0$ for all $P\in\mathcal S$. The string with entries $n_f\lambda(f)$ at $f\in A$ commutes with $\mathcal S$, so it is in $\mathcal S$, and $A$ is not good. So there is $P\in\mathcal S$ with $P(e)$ off the line of $\lambda(e)$ and
+$P(f)$ on the line of $\lambda(f)$ for $f\in A\setminus\{e\}$. Choose one with the least support outside $A$ and put $\lambda(f)=P(f)$ on this part $B$ of the support. If $Q\in\mathcal S$ is nontrivial, supported in $A\cup B$ and flat there, then $Q(f)=nP(f)$ with $n\neq0$ for some $f\in B$, and $PQ^{-1/n}$, with
+$1/n$ taken in $\ZZ/d$, has smaller support outside $A$. So $A\cup B$ is good. The rest of the argument gives $S_e\in\mathcal S$ with $S_e(e)$ off the line of $\lambda(e)$ and $S_e(f)$ on the line of $\lambda(f)$ for $f\ne e$, and these generate $\mathcal S$: for $P\in\mathcal S$ we can multiply $P$ by powers of
+the $S_e$ until every entry is on the line of $\lambda(e)$, and a string in $\mathcal S$ with this property commutes with every $S_e$ and is therefore trivial. Replace $S_e$ by a power such that $\langle\lambda(e),S_e(e)\rangle=1$. This gives \eqref{eq:qgen}.
+
+\emph{Squarefree $d$.} \phantomsection\label{def:Sq}For a prime divisor $q$ of $d$ let $\mathcal S_q$ be the set of all strings of $\cA^{(q)}$ whose entries are the reductions modulo $q$ of the entries of an element of $\mathcal S$. By the Chinese remainder theorem the reductions of an element
+of $\ZZ/d$ modulo the primes $q$ can be prescribed, and they determine it. We use this for the entries of strings. First, a string $P$ belongs to $\mathcal S$ if for every $q$ its reduction modulo $q$ is that of some $P_q\in\mathcal S$. To see this, choose integers $n_q$ with
+$n_q\equiv1$ modulo $q$ and $n_q\equiv0$ modulo $d/q$. Then $P$ is a multiple of $\prod_qP_q^{n_q}$. Second, $\mathcal S_q$ is a maximal commuting set. Its elements commute, because a sum that is zero in $\ZZ/d$ is zero modulo $q$. Let a string of $\cA^{(q)}$ commute with $\mathcal S_q$, and let $P$ be the
+string of $\cA^{(d)}$ whose reduction is this string modulo $q$ and is $1$ modulo the other prime divisors of $d$. For every $P'\in\mathcal S$ the sum $\sum_e\langle P(e),P'(e)\rangle$ is zero modulo every prime divisor of $d$, hence zero. So $P\in\mathcal S$, and the given string is in $\mathcal S_q$.
+
+By the case of a prime there are vectors and strings with \eqref{eq:qgen} for every $\mathcal S_q$. Let $\lambda(e)\in(\ZZ/d)^2$ and $S_e$ be the vector and the string whose reductions modulo $q$ are these, for all $q$. Then $S_e\in\mathcal S$, and \eqref{eq:qgen} holds because it holds modulo every $q$. For $P\in\mathcal S$ the reduction of $P$
+modulo $q$ is, up to a scalar, a product of powers of the reductions of finitely many $S_e$. The exponents for the different $q$ are reductions of common exponents in $\ZZ/d$, and with these $P$ is a multiple of a product of powers of the $S_e$. So the $S_e$ generate $\mathcal S$.
+
+\emph{The automorphism.} \phantomsection\label{def:primed}Let $X'_e$ and $Z'_e$ be strings at the single site $e$ with entries $S_e(e)$ and $\lambda(e)$, multiplied by scalars such that $(X'_e)^d=(Z'_e)^d=1$. This is possible because the $d$-th power of a string is a scalar of absolute value one. By \eqref{eq:qcomm} and
+\eqref{eq:qgen}, $Z'_eX'_e=\zeta X'_eZ'_e$. So the matrix algebra at $e$ has an automorphism that maps $X_e$ to $X'_e$ and $Z_e$ to $Z'_e$, and these automorphisms together define $\kappa$. The string $\kappa^{-1}(S_e)$ is a multiple of $X_eZ^{R_e}$ with $R_e(e)=0$ and
+finite support of $R_e$, and since these strings commute, $R_e(f)=R_f(e)$.
+
+\leavevmode\phantomsection\label{def:e0}(b) Fix $e_0\in E$, and let $\mathcal S$ consist of the strings $X_{e_0}^{pi}Z_{e_0}^{(d/p)j}Z^c$ with $i,j\in\ZZ$ and $c(e_0)=0$. They commute, since $p\cdot d/p=d$. A string $X^aZ^c$ that commutes with them has $a(e)=0$ for $e\ne e_0$, $(d/p)a(e_0)=0$ and $pc(e_0)=0$ in $\ZZ/d$, so it belongs to $\mathcal S$. Thus $\mathcal S$ is
+a maximal commuting set. If the conclusion of (a) held for $\mathcal S$, then the group of $\mathcal S$ modulo scalars would be a direct sum of cyclic groups of order $d$, because this is true for the group generated by the strings $X_eZ^{R_e}$, and $\kappa$ induces an injective map on strings modulo scalars. In such a group every element whose $p$-th power is trivial is a $(d/p)$-th
+power. The $p$-th power of $Z_{e_0}^{d/p}$ is trivial. But the $(d/p)$-th power of an element of $\mathcal S$ is trivial at $e_0$ up to a scalar, since $p\cdot d/p=d$ and $(d/p)^2=d\cdot d/p^2$ are multiples of $d$. This is a contradiction.
+\end{proof}
+
+All maximal commuting sets of strings have a graph form if and only if $d$ is squarefree.
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{Number of layers.} What is the least number of graph layers that suffices in \cref{thm:clifford}? The proof uses one layer to reach an automorphism that preserves $\cD$ and nine for the four symmetric matrices in
+\eqref{eq:nine}. Two of these come from each of the block diagonal factors in \cref{lem:two}, and we do not know when one block diagonal factor is enough after a change by qubit-local operations. For finitely many qubits
+six layers suffice~\cite{NPBS25}, and for large $n$ the count in \cite[Theorem~6]{CDS25} shows that at least four are needed.
+\item \phantomsection\label{op:equiv}\emph{Equivalent graphs.} For which locally finite graphs $\Gamma,\Gamma'$ on $E$ is there a qubit-local Clifford automorphism $\kappa$ with $\omega_\Gamma\circ\kappa=\omega_{\Gamma'}$? For finitely many qubits such graphs are
+related by a finite sequence of local complementations~\cite{VdN04}. On an infinite set one needs infinitely many of them in general, and the order of the steps and the convergence have to be controlled.
+\item \phantomsection\label{op:range}\emph{Average range.} Let $\alpha$ be an automorphism with $\alpha(\cD)=\cC$, and let $r(e)$ be the least integer $r\ge0$ such that
+$\dist(\alpha(\sz_e),\cA_{B(e,r)})$ is less than $1$. Can the average of $r(e)$ over the
+edges in the square $[-m,m]^2$ stay bounded as $m\to\infty$? \Cref{thm:local} shows that $r(e)$ is large for infinitely many edges. Its proof excludes a finite set
+of exceptional edges and gives no information on how many there must be in a square.
+\item \emph{Non-abelian models.} For a finite non-abelian group the star and face projections of Kitaev's model~\cite{Kit03} still commute. Is there a $C^*$-diagonal that contains them
+and is carried onto the canonical diagonal by an explicit automorphism? The methods used here need operators that commute up to scalars, already in \cref{lem:ext}.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\sloppy The five scripts described in \cref{rem:verify}, in the folder \texttt{code}, and their saved outputs are available with the source files and
+the compiled paper at \url{https://github.com/yspennstate/infinite-stabilizer-states-are-graph-states}. The scripts use only the Python standard library. No
+observational data were generated or analysed. The method of Math Brain is described at
+\url{https://github.com/yspennstate/math-brain-public}, and its research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.\par}
+
+\section*{Acknowledgments}
+This work was done with AI agents, Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex (OpenAI) agents have built, and working inside the Brain
+framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the
+BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author has a management role and holds equity in Convex Nexus Capital, which is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the area, set the
+goals and directed the agents. The two questions answered by \cref{cor:state} and \cref{thm:clifford} are due to Cleve~\cite{Cle24}, and the first is also
+in the thesis of Kong~\cite{Kong23}. The $C^*$-diagonal of the toric code, its equivalence with the canonical diagonal and the problem of
+finding the equivalence explicitly are due to Polo Ojito and Prodan~\cite{PP26}, and the toric code to Kitaev~\cite{Kit03}. For finitely many
+qubits the graph form of stabilizer states is in the work of Van den Nest, Dehaene and De Moor~\cite{VdN04}, and the bound on the number of layers is due to Bravyi,
+Maslov and Nam~\cite{BMN22}. Nemirovsky, Peleg, Ben Kish and Shapira~\cite{NPBS25} lowered this bound with the symmetric factorization that is
+also used to prove \cref{thm:clifford}; the factorization is a form of a theorem of Taussky and Zassenhaus~\cite{TZ59}. That invertible row- and
+column-finite matrices are products of block diagonal ones is credited to Thomas~\cite{Tho96} and Vermes~\cite{Ver62} by Ho\l ubowski, Maciaszczyk and
+\.Zurek~\cite{HMZ22}. For singly infinite banded matrices with banded inverses the factorization into two block diagonal matrices is due to
+Strang~\cite{Str10,Str13}. The graph form for finitely many qudits is stated by Looi and Griffiths~\cite{LG11}, and the example with $d=4$ is in the paper of
+Hostens, Dehaene and De Moor~\cite{HDD05}. The symplectic bases in countable dimension are due to Kaplansky and Gross~\cite{Gro67,Gro76}. The one-ended spanning trees are a case of a
+theorem of Halin~\cite{Hal64}. The use of a spanning tree for a finite surface code is due to Lang and B\"uchler~\cite{LB12}, and the two Ising chains to
+Nussinov and Ortiz~\cite{NO09}.
+
+The statements presented as new are \cref{thm:graph}, \cref{cor:state} and \cref{thm:clifford} for infinitely many qubits, the explicit automorphisms in \cref{thm:main}, the
+equivalence of (a) and (b) with (c) and (d) in \cref{thm:which}, \cref{thm:local} and \cref{cor:local}, and the infinite cases of
+\cref{prop:qudit} and \cref{prop:prime}. The factorization into two factors in \cref{lem:two} extends that of Strang to all matrices considered
+there. It is proved here and not claimed as new, since the papers of Thomas and Vermes, which were not opened, may contain it.
+
+Claude agents (Anthropic) surveyed the literature, found the constructions, and wrote the proofs, the scripts, the figures and the text.
+Other Claude agents, working separately, refereed the manuscript and checked the proofs. The~proof of~\cref{thm:graph} was supplied by one of these
+referees and was checked by another one, who had no part in writing it. The agents compared the mathematical citations with the cited sources or with
+bibliographic records. The papers of Halin~\cite{Hal64} and Jung~\cite{Jun69} on graphs were not opened. Nor were those of Taussky and Zassenhaus~\cite{TZ59},
+Thomas~\cite{Tho96} and Vermes~\cite{Ver62} on matrices. All five are cited after other papers or bibliographic records. Of \cite{Str13} only the~abstract was read, and of
+\cite{Gro67} only a part. The work was done in December 2026. No proof assistant was used, and no outside mathematician has refereed the paper. The author takes full
+responsibility for the mathematical claims, the citations and any remaining errors.
+
+\clearpage
+
+{\footnotesize
+\begin{thebibliography}{NPBS25}
+\setlength{\itemsep}{0.4pt plus 0.2pt}
+\raggedright
+
+\bibitem[AFH07]{AFH07} R.~Alicki, M.~Fannes and M.~Horodecki, A statistical mechanics view on Kitaev's proposal for quantum
+memories, \emph{J. Phys. A} \textbf{40} (2007), no.~24, 6451--6467. \url{https://doi.org/10.1088/1751-8113/40/24/012}. Numbering
+follows \url{https://arxiv.org/abs/quant-ph/0702102}
+
+\bibitem[BHV06]{BHV06} S.~Bravyi, M.~B.~Hastings and F.~Verstraete, Lieb--Robinson bounds and the generation of correlations and
+topological quantum order, \emph{Phys. Rev. Lett.} \textbf{97} (2006), 050401. \url{https://doi.org/10.1103/PhysRevLett.97.050401}
+
+\bibitem[BMN22]{BMN22} S.~Bravyi, D.~Maslov and Y.~Nam, Constant-cost implementations of Clifford operations and multiply-controlled
+gates using global interactions, \emph{Phys. Rev. Lett.} \textbf{129} (2022), 230501.
+\url{https://doi.org/10.1103/PhysRevLett.129.230501}
+
+\bibitem[CDS25]{CDS25} R.~Cleve, Z.~Ding and L.~Schaeffer, \emph{Improved Clifford operations in constant commutative depth}, arXiv,
+October 2025. \url{https://arxiv.org/abs/2510.04921}
+
+\bibitem[CHPP26]{CHPP26} C.~Cheng, N.~Higson, D.~Polo Ojito and E.~Prodan, \emph{Ground-state spaces of generalized
+stabilizer codes}, arXiv, October 2026. \url{https://arxiv.org/abs/2610.33221}
+
+\bibitem[Cle24]{Cle24} R.~Cleve, \emph{Infinite stabilizer states and Clifford operations}, lecture notes, March 2024.
+\url{https://cleve.iqc.uwaterloo.ca/resources/Temp/Infinite_stabilizers_and_Clifford_operations.pdf}
+
+\bibitem[Gro67]{Gro67} H.~Gross, On Witt's theorem in the denumerably infinite case, II, \emph{Math. Ann.} \textbf{170}
+(1967), 145--165. \url{https://doi.org/10.1007/BF01350674}
+
+\bibitem[Gro76]{Gro76} H.~Gross, Quadratic forms and sesquilinear forms in infinite dimensional spaces. Witt type
+theorems in spaces of denumerably infinite dimension, \emph{M\'em. Soc. Math. France} \textbf{48} (1976), 21--33.
+\url{http://www.numdam.org/item?id=MSMF_1976__48__21_0}
+
+\bibitem[Hal64]{Hal64} R.~Halin, \"Uber unendliche Wege in Graphen, \emph{Math. Ann.} \textbf{157} (1964), 125--137.
+\url{https://doi.org/10.1007/BF01362670}
+
+\bibitem[HDD05]{HDD05} E.~Hostens, J.~Dehaene and B.~De Moor, Stabilizer states and Clifford operations for systems of arbitrary dimensions and
+modular arithmetic, \emph{Phys. Rev. A} \textbf{71} (2005), 042315. \url{https://doi.org/10.1103/PhysRevA.71.042315}. Numbering follows
+\url{https://arxiv.org/abs/quant-ph/0408190}
+
+\bibitem[HMZ22]{HMZ22} W.~Ho\l ubowski, M.~Maciaszczyk and S.~\.Zurek, Normal subgroups in the group of column-finite infinite matrices,
+\emph{J. Group Theory} \textbf{25} (2022), no.~2, 343--353. \url{https://doi.org/10.1515/jgth-2021-0122}. Numbering follows
+\url{https://arxiv.org/abs/1808.06873}
+
+\bibitem[Jun69]{Jun69} H.~A.~Jung, Wurzelb\"aume und unendliche Wege in Graphen, \emph{Math. Nachr.} \textbf{41} (1969), 1--22.
+\url{https://doi.org/10.1002/mana.19690410102}
+
+\bibitem[Kit03]{Kit03} A.~Yu.~Kitaev, Fault-tolerant quantum computation by anyons, \emph{Ann. Physics} \textbf{303}
+(2003), no.~1, 2--30. \url{https://doi.org/10.1016/S0003-4916(02)00018-0}
+
+\bibitem[Kon23]{Kong23} X.~Kong, \emph{A stabilizer formalism for infinitely many qubits}, MMath thesis, University of Waterloo, 2023.
+\url{https://uwspace.uwaterloo.ca/handle/10012/19140}
+
+\bibitem[LB12]{LB12} N.~Lang and H.~P.~B\"uchler, Minimal instances for toric code ground states, \emph{Phys. Rev. A}
+\textbf{86} (2012), 022336. \url{https://doi.org/10.1103/PhysRevA.86.022336}. Numbering follows
+\url{https://arxiv.org/abs/1206.6994}
+
+\bibitem[LG11]{LG11} S.~Y.~Looi and R.~B.~Griffiths, Tripartite entanglement in qudit stabilizer states and application in quantum error
+correction, \emph{Phys. Rev. A} \textbf{84} (2011), 052306. \url{https://doi.org/10.1103/PhysRevA.84.052306}. Numbering follows
+\url{https://arxiv.org/abs/1107.1761}
+
+\bibitem[LS13]{LS13} M.~Lindner and G.~Strang, The main diagonal of a permutation matrix, \emph{Linear Algebra Appl.} \textbf{439}
+(2013), no.~3, 524--537. \url{https://doi.org/10.1016/j.laa.2012.02.034}. Numbering follows
+\url{https://arxiv.org/abs/1112.0582}
+
+\bibitem[Naa11]{Naa11} P.~Naaijkens, Localized endomorphisms in Kitaev's toric code on the plane, \emph{Rev. Math. Phys.}
+\textbf{23} (2011), no.~4, 347--373. \url{https://doi.org/10.1142/S0129055X1100431X}. Numbering follows
+\url{https://arxiv.org/abs/1012.3857}
+
+\bibitem[NOg22]{NO22} P.~Naaijkens and Y.~Ogata, The split and approximate split property in 2D systems: stability and
+absence of superselection sectors, \emph{Comm. Math. Phys.} \textbf{392} (2022), 921--950.
+\url{https://doi.org/10.1007/s00220-022-04356-3}. Numbering follows \url{https://arxiv.org/abs/2102.07707}
+
+\bibitem[NOr09]{NO09} Z.~Nussinov and G.~Ortiz, A symmetry principle for topological quantum order, \emph{Ann. Physics}
+\textbf{324} (2009), no.~5, 977--1057. \url{https://doi.org/10.1016/j.aop.2008.11.002}
+
+\bibitem[NPBS25]{NPBS25} J.~Nemirovsky, L.~Peleg, A.~Ben Kish and Y.~Shapira, \emph{Reduced constant-cost implementations of Clifford operations
+using global interactions}, arXiv, October 2025. \url{https://arxiv.org/abs/2510.13761}
+
+\bibitem[PP26a]{PP26} D.~Polo Ojito and E.~Prodan, On a $C^*$-diagonal generated by the toric code, \emph{Adv. Oper.
+Theory} \textbf{11} (2026), 48. \url{https://doi.org/10.1007/s43036-026-00520-x}. Numbering follows version~3 of
+\url{https://arxiv.org/abs/2601.11511}
+
+\bibitem[PP26b]{PP26b} D.~Polo Ojito and E.~Prodan, \emph{The full set of KMS-states for abelian Kitaev models},
+arXiv, March 2026. \url{https://arxiv.org/abs/2603.27436}
+
+\bibitem[Str10]{Str10} G.~Strang, Fast transforms: Banded matrices with banded inverses, \emph{Proc. Natl. Acad. Sci. USA} \textbf{107}
+(2010), no.~28, 12413--12416. \url{https://doi.org/10.1073/pnas.1005493107}. Numbering follows the author's version at
+\url{https://math.mit.edu/~gs/papers/Strang-PNAS-FN-Corr2.pdf}
+
+\bibitem[Str13]{Str13} G.~Strang, Three steps on an open road, \emph{Inverse Probl. Imaging} \textbf{7} (2013), no.~3, 961--966.
+\url{https://doi.org/10.3934/ipi.2013.7.961}
+
+\bibitem[SVW08]{SVW08} D.-M.~Schlingemann, H.~Vogts and R.~F.~Werner, On the structure of Clifford quantum cellular automata, \emph{J. Math.
+Phys.} \textbf{49} (2008), no.~11, 112104. \url{https://doi.org/10.1063/1.3005565}. Numbering follows
+\url{https://arxiv.org/abs/0804.4447}
+
+\bibitem[Tho96]{Tho96} S.~Thomas, The cofinalities of the infinite dimensional classical groups, \emph{J. Algebra} \textbf{179} (1996), no.~3,
+704--719. \url{https://doi.org/10.1006/jabr.1996.0032}
+
+\bibitem[TZ59]{TZ59} O.~Taussky and H.~Zassenhaus, On the similarity transformation between a matrix and its transpose, \emph{Pacific
+J. Math.} \textbf{9} (1959), no.~3, 893--896. \url{https://doi.org/10.2140/pjm.1959.9.893}
+
+\bibitem[VDD04]{VdN04} M.~Van den Nest, J.~Dehaene and B.~De Moor, Graphical description of the action of local Clifford transformations on
+graph states, \emph{Phys. Rev. A} \textbf{69} (2004), 022316. \url{https://doi.org/10.1103/PhysRevA.69.022316}
+
+\bibitem[Ver62]{Ver62} P.~Vermes, Multiplicative groups of row- and column-finite infinite matrices, \emph{Ann. Univ. Sci. Budapest.
+E\"otv\"os Sect. Math.} \textbf{5} (1962), 15--23.
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239},
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+{\small\setlength{\LTpre}{2pt}\renewcommand{\arraystretch}{1.05}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section and definition\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section and definition\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$E$, $e$ & countable set of sites, each carrying a qubit; element of it & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:algebra]{page~\pageref*{def:algebra}}}\\
+$M_2(\mathbb{C})$, $M_{2^\infty}$ & algebra of complex $2\times2$ matrices; UHF algebra of type $2^\infty$, also called the CAR algebra & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:algebra]{page~\pageref*{def:algebra}}}\\
+$F$, $\cA_F$, $\cA$ & finite set of sites; matrix algebra on its qubits; norm completion of the union & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:algebra]{page~\pageref*{def:algebra}}}\\
+$\sx_e$, $\sz_e$ & Pauli matrices at the site $e$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:algebra]{page~\pageref*{def:algebra}}}\\
+$K$, $L$, $X_K$, $Z_L$ & finite sets of sites; product of $\sx_e$ over $K$; product of $\sz_e$ over $L$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:XZ]{page~\pageref*{def:XZ}}}\\
+$P$, $P(e)$ & Pauli string $X_KZ_L$; its entry, that is, its factor at $e$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:string]{page~\pageref*{def:string}}}\\
+$\cD$, $C^*(\,\cdot\,)$ & canonical diagonal; $C^*$-algebra generated by the listed elements & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[eq:D]{page~\pageref*{eq:D}}}\\
+$\mathcal S$ & maximal commuting set of strings; it is generated by elements if all its strings are multiples of their finite products & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:maxcomm]{page~\pageref*{def:maxcomm}}}\\
+$\omega$ & stabilizer state, with $|\omega(P)|=1$ for all $P$ in a maximal commuting set & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:stab]{page~\pageref*{def:stab}}}\\
+Clifford automorphism & automorphism that maps strings to scalar multiples of strings & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:clifford]{page~\pageref*{def:clifford}}}\\
+$\kappa$, $J$, $\hd_J$ & qubit-local Clifford automorphism; set of sites; Hadamard gate on every qubit of $J$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:local]{page~\pageref*{def:local}}}\\
+$\Gamma$, $\Gamma(e)$, $\cz_\Gamma$ & locally finite graph on $E$; neighbours of $e$; graph layer, a controlled-$Z$ gate for every edge & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:gates]{page~\pageref*{def:gates}}}\\
+$\omega_\Gamma$ & graph state of $\Gamma$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:graphstate]{page~\pageref*{def:graphstate}}}\\
+$N$ (general) & set of sites that get a Hadamard gate when $\mathcal S$ is generated by strings $X_K$ and $Z_L$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:Nset]{page~\pageref*{def:Nset}}}\\
+$\gamma$ & Clifford automorphism that is to be factorized & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[thm:clifford]{page~\pageref*{thm:clifford}}}\\
+$\kappa_0$, $\kappa_{10}$, $\Gamma_1$, $\Gamma_{10}$ & the first and last of the qubit-local automorphisms and of the graphs in the factorization of $\gamma$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:kG]{page~\pageref*{def:kG}}}\\
+$G$, $V$, $\ZZ$ & infinite, connected, locally finite graph with edge set $E$; its set of vertices; the integers & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:graph]{page~\pageref*{def:graph}}}\\
+$v$, $A_v$ (qubits) & vertex; its star operator & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:star]{page~\pageref*{def:star}}}\\
+even set $L$ & finite set of edges with an even number of edges at every vertex & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:even]{page~\pageref*{def:even}}}\\
+$\cC_G$ & algebra generated by the stars and the $Z_L$ with $L$ even & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[eq:CD]{page~\pageref*{eq:CD}}}\\
+$\cC$, $B_f$, $\partial f$, $f$ (faces) & the algebra $\cC_{\ZZ^2}$; face operator; the four edges of the face or unit square $f$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:face]{page~\pageref*{def:face}}}\\
+$\mathcal B$, $a$ & maximal abelian subalgebra, called a $C^*$-diagonal under the stated conditions; element of $\cA$, called a normalizer of $\mathcal B$ under the stated condition & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:diagonal]{page~\pageref*{def:diagonal}}}\\
+$T$, $T-e$ & one-ended spanning tree, identified with its set of edges; the tree without the edge $e$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:tree]{page~\pageref*{def:tree}}}\\
+$U_e$, $C_e$ & finite side of the tree edge $e$; cycle closed by the edge $e$ outside $T$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[eq:UC]{page~\pageref*{eq:UC}}}\\
+$\aT$ & automorphism attached to the tree $T$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:aT]{page~\pageref*{def:aT}}}\\
+$W$ (vertices), $G-W$ & finite set of vertices; the graph without them, which has exactly one infinite component if $G$ has one end & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:end]{page~\pageref*{def:end}}}\\
+$\alpha$ & automorphism of $\cA$ that maps $\cD$ onto the algebra under discussion & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:alpha]{page~\pageref*{def:alpha}}}\\
+$v$ escapes $F$ & an infinite path without repeated vertices starts at $v$ and uses no edge of $F$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:escape]{page~\pageref*{def:escape}}}\\
+$\dist(a,\cA_F)$, $\|\cdot\|$, $b$ & distance in norm from $a$ to $\cA_F$; norm of $\cA$; element of $\cA_F$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}}; \mbox{\hyperref[def:dist]{page~\pageref*{def:dist}}}\\
+$\triangle$, $|\cdot|$ & symmetric difference of sets; number of elements of a set, or absolute value of a number & \mbox{\hyperref[sec:pauli]{Section~\ref*{sec:pauli}}}; \mbox{\hyperref[def:triangle]{page~\pageref*{def:triangle}}}\\
+$K'$, $L'$ & second pair of finite sets of sites & \mbox{\hyperref[sec:pauli]{Section~\ref*{sec:pauli}}}; \mbox{\hyperref[def:KL]{page~\pageref*{def:KL}}}\\
+$P'$ & second Pauli string & \mbox{\hyperref[sec:pauli]{Section~\ref*{sec:pauli}}}; \mbox{\hyperref[def:PP]{page~\pageref*{def:PP}}}\\
+$i$ (scalar) & imaginary unit & \mbox{\hyperref[sec:pauli]{Section~\ref*{sec:pauli}}}; \mbox{\hyperref[def:iunit]{page~\pageref*{def:iunit}}}\\
+$\tau$ & normalized trace on $\cA$ & \mbox{\hyperref[sec:pauli]{Section~\ref*{sec:pauli}}}; \mbox{\hyperref[def:trace]{page~\pageref*{def:trace}}}\\
+$P_e$, $Q_e$ & prescribed images of $\sz_e$ and $\sx_e$ & \mbox{\hyperref[sec:pauli]{Section~\ref*{sec:pauli}}}; \mbox{\hyperref[lem:ext]{page~\pageref*{lem:ext}}}\\
+$\alpha_F$ & homomorphism on $\cA_F$ defined by the elements $P_e$ and $Q_e$ & \mbox{\hyperref[sec:pauli]{Section~\ref*{sec:pauli}}}; \mbox{\hyperref[def:alphaF]{page~\pageref*{def:alphaF}}}\\
+$e'$ & second site or edge & \mbox{\hyperref[sec:pauli]{Section~\ref*{sec:pauli}}}; \mbox{\hyperref[def:eprime]{page~\pageref*{def:eprime}}}\\
+$\gamma'$, $\rho$ & Clifford automorphism with the same action as $\gamma$; qubit-local automorphism that changes signs only & \mbox{\hyperref[sec:pauli]{Section~\ref*{sec:pauli}}}; \mbox{\hyperref[lem:cliff]{page~\pageref*{lem:cliff}}}\\
+$\mathcal E_{\cD}$ & map from $\cA$ to $\cD$ that deletes the strings in which $K$ is not empty & \mbox{\hyperref[sec:pauli]{Section~\ref*{sec:pauli}}}; \mbox{\hyperref[def:ED]{page~\pageref*{def:ED}}}\\
+$\varphi$, $\varepsilon_e$, $M$ (sites) & state of $\cA$; its value $\pm1$ at $\sz_e$; finite set of exceptional sites & \mbox{\hyperref[sec:pauli]{Section~\ref*{sec:pauli}}}; \mbox{\hyperref[def:phistate]{page~\pageref*{def:phistate}}}\\
+$\lambda(e)$, $S_e$, $f$ (site) & chosen nontrivial entry at $e$; string of $\mathcal S$ that has another nontrivial entry at $e$ and entries $1$ or $\lambda(f)$ at all other sites $f$ & \mbox{\hyperref[sec:sets]{Section~\ref*{sec:sets}}}; \mbox{\hyperref[lem:lines]{page~\pageref*{lem:lines}}}\\
+$A$ (sites) & finite set of sites, called good if $1$ is the only element of $\mathcal S$ that is supported in $A$ and flat on $A$ & \mbox{\hyperref[sec:sets]{Section~\ref*{sec:sets}}}; \mbox{\hyperref[def:adm]{page~\pageref*{def:adm}}}\\
+$\ell_f(P)$, $A'$ & $1$ if $P$ anticommutes with $\lambda(f)$ at $f$, and $0$ otherwise; subset of $A$ that defines a linear relation & \mbox{\hyperref[sec:sets]{Section~\ref*{sec:sets}}}; \mbox{\hyperref[def:ellf]{page~\pageref*{def:ellf}}}\\
+$B$ (sites) & sites outside $A$ in the support of the string chosen in step (ii) & \mbox{\hyperref[sec:sets]{Section~\ref*{sec:sets}}}; \mbox{\hyperref[def:B]{page~\pageref*{def:B}}}\\
+$\mathcal V$, row- and column-finite matrix & vector space of finite subsets of $E$; matrix whose rows and columns all have finitely many nonzero entries & \mbox{\hyperref[sec:clifford]{Section~\ref*{sec:clifford}}}; \mbox{\hyperref[def:finmat]{page~\pageref*{def:finmat}}}\\
+$R$ (matrix), $u_R$, $l_R$ & row- and column-finite symmetric matrix over $\ZZ/2$; the two shears it defines on pairs $(K,L)$ & \mbox{\hyperref[sec:clifford]{Section~\ref*{sec:clifford}}}; \mbox{\hyperref[eq:shear]{page~\pageref*{eq:shear}}}\\
+$\theta$ & qubit-local automorphism made of phase gates at the sites with diagonal entry $1$ & \mbox{\hyperref[sec:clifford]{Section~\ref*{sec:clifford}}}; \mbox{\hyperref[lem:shear]{page~\pageref*{lem:shear}}}\\
+$W$ (matrix), $Q_1$, $Q_2$, $k$ (field) & invertible matrix; symmetric matrices with $W=Q_1Q_2^{-1}$; ground field & \mbox{\hyperref[sec:clifford]{Section~\ref*{sec:clifford}}}; \mbox{\hyperref[def:Wk]{page~\pageref*{def:Wk}}}\\
+$k[t]$, $p$ (polynomial), $m$ (degree), $\mu$, $b(g,h)$, $Q$ & polynomial ring; monic polynomial and its degree; highest coefficient; symmetric bilinear form $\mu(gh)$; matrix of the form & \mbox{\hyperref[sec:clifford]{Section~\ref*{sec:clifford}}}; \mbox{\hyperref[def:form]{page~\pageref*{def:form}}}\\
+$W_1$, $W_2$ & block diagonal factors of $W$ & \mbox{\hyperref[sec:clifford]{Section~\ref*{sec:clifford}}}; \mbox{\hyperref[lem:two]{page~\pageref*{lem:two}}}\\
+$n_k$, $\mathcal V_k$, $\mathcal V^k$ & end points of the intervals; vectors supported in the first $n_k$ coordinates; vectors supported in the other coordinates & \mbox{\hyperref[sec:clifford]{Section~\ref*{sec:clifford}}}; \mbox{\hyperref[def:window]{page~\pageref*{def:window}}}\\
+$\mathcal W_k$, $\mathcal X_k$, $\mathcal Y_k$ & vectors supported in two neighbouring intervals; the parts of $W\mathcal V_k$ and of $W\mathcal V^k$ in this space & \mbox{\hyperref[sec:clifford]{Section~\ref*{sec:clifford}}}; \mbox{\hyperref[def:XYk]{page~\pageref*{def:XYk}}}\\
+$\delta$ (automorphism) & Clifford automorphism $\alpha^{-1}\circ\gamma$, which preserves $\cD$ & \mbox{\hyperref[sec:clifford]{Section~\ref*{sec:clifford}}}; \mbox{\hyperref[def:delta]{page~\pageref*{def:delta}}}\\
+$W$, $R$, $M$ (matrices) & matrices of the action of $\delta$ & \mbox{\hyperref[sec:clifford]{Section~\ref*{sec:clifford}}}; \mbox{\hyperref[eq:delta]{page~\pageref*{eq:delta}}}\\
+$W'$, $R'$, $M'$ & matrices of the action of $\delta^{-1}$ & \mbox{\hyperref[sec:clifford]{Section~\ref*{sec:clifford}}}; \mbox{\hyperref[def:primes]{page~\pageref*{def:primes}}}\\
+$W^{\mathsf T}$, $H$ (matrix), $m_W$, $\sim$ & transpose; the symmetric matrix $W^{\mathsf T}R$; map given by $W$ and its inverse transpose; equality of actions & \mbox{\hyperref[sec:clifford]{Section~\ref*{sec:clifford}}}; \mbox{\hyperref[eq:wh]{page~\pageref*{eq:wh}}}\\
+$Q_1,\dots,Q_4$ & symmetric block diagonal matrices that give the nine layers & \mbox{\hyperref[sec:clifford]{Section~\ref*{sec:clifford}}}; \mbox{\hyperref[eq:nine]{page~\pageref*{eq:nine}}}\\
+$U$, $\delta U$ & set of vertices; set of edges with exactly one end in $U$ & \mbox{\hyperref[sec:proof]{Section~\ref*{sec:proof}}}; \mbox{\hyperref[def:cut]{page~\pageref*{def:cut}}}\\
+$e(v)$, $U_{e(v)}$ & the edge of $T$ at $v$ whose finite side contains $v$; this finite side & \mbox{\hyperref[sec:proof]{Section~\ref*{sec:proof}}}; \mbox{\hyperref[def:ev]{page~\pageref*{def:ev}}}\\
+$v_0$, $v_{k+1}$, $U_{e(v_k)}$ & first and later vertices of the path that starts at $v$ and follows these edges; the finite side at the vertex $v_k$ of the path & \mbox{\hyperref[sec:proof]{Section~\ref*{sec:proof}}}; \mbox{\hyperref[def:vk]{page~\pageref*{def:vk}}}\\
+$u$ (tree) & another vertex, joined to $v$ in $T$ & \mbox{\hyperref[sec:proof]{Section~\ref*{sec:proof}}}; \mbox{\hyperref[def:uproof]{page~\pageref*{def:uproof}}}\\
+$L'$ (tree) & even set left after adding cycles $C_e$ to $L$, shown to be empty & \mbox{\hyperref[sec:proof]{Section~\ref*{sec:proof}}}; \mbox{\hyperref[def:Lprime]{page~\pageref*{def:Lprime}}}\\
+$\ZZ^n$, $\epsilon_i$ & lattice graph; unit vectors, any two of which span a unit square & \mbox{\hyperref[sec:lattice]{Section~\ref*{sec:lattice}}}; \mbox{\hyperref[def:lattice]{page~\pageref*{def:lattice}}}\\
+$w$, $[w]$ & walk; set of edges that it traverses an odd number of times & \mbox{\hyperref[sec:lattice]{Section~\ref*{sec:lattice}}}; \mbox{\hyperref[def:walk]{page~\pageref*{def:walk}}}\\
+$v_0$, $v_1$ (spiral) & first two vertices of the square spiral & \mbox{\hyperref[sec:lattice]{Section~\ref*{sec:lattice}}}; \mbox{\hyperref[def:spiral]{page~\pageref*{def:spiral}}}\\
+$e_k$, $v_k$ (spiral) & edge that joins $v_k$ to $v_{k+1}$; vertex of the square spiral & \mbox{\hyperref[sec:lattice]{Section~\ref*{sec:lattice}}}; \mbox{\hyperref[def:ek]{page~\pageref*{def:ek}}}\\
+$R_m$ & square of $m\times m$ vertices filled by the first $m^2$ vertices of the spiral & \mbox{\hyperref[sec:lattice]{Section~\ref*{sec:lattice}}}; \mbox{\hyperref[def:Rm]{page~\pageref*{def:Rm}}}\\
+$g_1$, $g_2$, $f_1$, $f_2$ (spiral) & edges outside the spiral in the order of their later ends; faces in the corresponding order & \mbox{\hyperref[sec:lattice]{Section~\ref*{sec:lattice}}}; \mbox{\hyperref[def:faces]{page~\pageref*{def:faces}}}\\
+$K_m$, $K_{m-1}$, $\Lambda_m$, $g_m$ & exhausting sets of vertices, with two consecutive ones; their layers; connecting edges & \mbox{\hyperref[sec:lattice]{Section~\ref*{sec:lattice}}}; \mbox{\hyperref[def:layers]{page~\pageref*{def:layers}}}\\
+$u$ (layers), $M$ (vertices) & vertex at which a path starts; vertices of the path & \mbox{\hyperref[sec:lattice]{Section~\ref*{sec:lattice}}}; \mbox{\hyperref[def:ulat]{page~\pageref*{def:ulat}}}\\
+$t_m$ & spanning tree in the layer $\Lambda_m$ & \mbox{\hyperref[sec:lattice]{Section~\ref*{sec:lattice}}}; \mbox{\hyperref[def:tm]{page~\pageref*{def:tm}}}\\
+$Y$, $Y'$ & two infinite components of $G-W$ & \mbox{\hyperref[sec:lattice]{Section~\ref*{sec:lattice}}}; \mbox{\hyperref[def:YY]{page~\pageref*{def:YY}}}\\
+$\delta_e$ & set of edges of $G$ between the two components of $T-e$ & \mbox{\hyperref[sec:lattice]{Section~\ref*{sec:lattice}}}; \mbox{\hyperref[rem:ends]{page~\pageref*{rem:ends}}}\\
+$\Gamma_T$ & bipartite graph on $E$ given by the cycles $C_{e'}$ & \mbox{\hyperref[sec:circuit]{Section~\ref*{sec:circuit}}}; \mbox{\hyperref[def:GammaT]{page~\pageref*{def:GammaT}}}\\
+$N$ (toric code) & the set $E\setminus T$ of edges outside the tree & \mbox{\hyperref[sec:circuit]{Section~\ref*{sec:circuit}}}; \mbox{\hyperref[def:N]{page~\pageref*{def:N}}}\\
+$\beta$, $\circ$ & composition of the three layers; composition of maps & \mbox{\hyperref[sec:circuit]{Section~\ref*{sec:circuit}}}; \mbox{\hyperref[def:beta]{page~\pageref*{def:beta}}}\\
+$\omega_0$, $\pi$ & state with the value $1$ at all $A_v$ and $Z_L$; the product state $\omega_0\circ\aT$ & \mbox{\hyperref[sec:circuit]{Section~\ref*{sec:circuit}}}; \mbox{\hyperref[def:omega0]{page~\pageref*{def:omega0}}}\\
+$\omega_1$ & state like $\omega_0$ with only the value at $A_v$ changed to $-1$ & \mbox{\hyperref[sec:local]{Section~\ref*{sec:local}}}; \mbox{\hyperref[def:states]{page~\pageref*{def:states}}}\\
+$\mathcal E$, $c$ (operator) & norm-one map $\aT\circ\mathcal E_{\cD}\circ\aT^{-1}$ onto $\cC_G$; element of its image & \mbox{\hyperref[sec:local]{Section~\ref*{sec:local}}}; \mbox{\hyperref[eq:agree]{page~\pageref*{eq:agree}}}\\
+$\varphi_0$, $\varphi_1$ & the states $\omega_0\circ\alpha$ and $\omega_1\circ\alpha$ & \mbox{\hyperref[sec:local]{Section~\ref*{sec:local}}}; \mbox{\hyperref[def:phi01]{page~\pageref*{def:phi01}}}\\
+$\cA_{E\setminus M}$ & $C^*$-algebra of the qubits outside the finite set $M$ & \mbox{\hyperref[sec:local]{Section~\ref*{sec:local}}}; \mbox{\hyperref[def:AM]{page~\pageref*{def:AM}}}\\
+$v_0$, $U_k$, $s_k$ & start $v$ of the path in the tree; the set $U_{e(v_k)}$; product of its stars & \mbox{\hyperref[sec:local]{Section~\ref*{sec:local}}}; \mbox{\hyperref[def:path]{page~\pageref*{def:path}}}\\
+$w_k$, $[a,b]$ & the unitary $\alpha^{-1}(s_k)$; commutator $ab-ba$ & \mbox{\hyperref[sec:local]{Section~\ref*{sec:local}}}; \mbox{\hyperref[def:sk]{page~\pageref*{def:sk}}}\\
+$\Phi$ & average of $PaP^*$ over the Pauli strings supported in $M$ & \mbox{\hyperref[sec:local]{Section~\ref*{sec:local}}}; \mbox{\hyperref[def:Phi]{page~\pageref*{def:Phi}}}\\
+$B(e,r)$, $r$ & set of edges near $e$; its radius & \mbox{\hyperref[sec:local]{Section~\ref*{sec:local}}}; \mbox{\hyperref[def:ball]{page~\pageref*{def:ball}}}\\
+$n$ (dimension) & dimension of the lattice $\ZZ^n$, at least two & \mbox{\hyperref[sec:local]{Section~\ref*{sec:local}}}; \mbox{\hyperref[cor:local]{page~\pageref*{cor:local}}}\\
+$H$ (group) & subgroup of finite index in $\ZZ^n$ & \mbox{\hyperref[sec:local]{Section~\ref*{sec:local}}}; \mbox{\hyperref[def:H]{page~\pageref*{def:H}}}\\
+$u$ (lattice) & end of the edge $e$ & \mbox{\hyperref[sec:local]{Section~\ref*{sec:local}}}; \mbox{\hyperref[def:uloc]{page~\pageref*{def:uloc}}}\\
+$h$ & translation vector in the subgroup $H$ & \mbox{\hyperref[sec:local]{Section~\ref*{sec:local}}}; \mbox{\hyperref[def:h]{page~\pageref*{def:h}}}\\
+$d$, $\zeta$, $X$, $Z$, $b_j$ & dimension of a qudit; the root of unity $e^{2\pi i/d}$; shift and clock matrices; standard basis & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:qudit]{page~\pageref*{def:qudit}}}\\
+$\cA^{(d)}$, $X_e$, $Z_e$ & completed algebra of qudits; the matrices $X$ and $Z$ at $e$ & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:qalg]{page~\pageref*{def:qalg}}}\\
+$a$, $c$ (functions), $X^c$, $Z^c$ & functions from $E$ to $\ZZ/d$ with finite support; products with exponents $c(e)$ & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:qexp]{page~\pageref*{def:qexp}}}\\
+$o(e)$, $t(e)$ & tail and head of the oriented edge $e$ & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:orient]{page~\pageref*{def:orient}}}\\
+$\partial c$, closed & boundary of the function $c$; condition that it is zero & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:closed]{page~\pageref*{def:closed}}}\\
+$A_v$ (qudits), $\cD^{(d)}$, $\cC^{(d)}_G$ & star operator with orientation signs; canonical diagonal; algebra of stars and closed functions & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[eq:qstar]{page~\pageref*{eq:qstar}}}\\
+$\eta(e)$, $c_e$ & sign of a tree edge; signed cycle with support $C_e$ & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:signs]{page~\pageref*{def:signs}}}\\
+$\aT^{(d)}$ & automorphism attached to $T$ for qudits & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[prop:qudit]{page~\pageref*{prop:qudit}}}\\
+$P_e$, $Q_e$ (qudits) & images of $Z_e$ and $X_e$ under the automorphism & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:PQq]{page~\pageref*{def:PQq}}}\\
+$a_e$ & function of exponents in $P_e=X^{a_e}$ for $e\in T$ & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[eq:qP]{page~\pageref*{eq:qP}}}\\
+$[w](e)$ & signed number, modulo $d$, of times the walk $w$ traverses $e$ & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:signedw]{page~\pageref*{def:signedw}}}\\
+$\Pi$, $d_i$, $\ell^2(\Pi)$ & finite abelian group; orders of its cyclic factors; functions on it & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:Pi]{page~\pageref*{def:Pi}}}\\
+$R$, $R_e$ (qudits) & symmetric matrix over $\ZZ/d$ for squarefree $d$; its row at $e$ & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:Rq]{page~\pageref*{def:Rq}}}\\
+$p$ (prime) & prime whose square divides $d$ & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:pq]{page~\pageref*{def:pq}}}\\
+$e_0$ (qudits) & site at which the strings of the example are special & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:e0]{page~\pageref*{def:e0}}}\\
+$\langle\cdot,\cdot\rangle$ & alternating form on the plane $(\ZZ/d)^2$ that records commutation & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:formd]{page~\pageref*{def:formd}}}\\
+$n_f$ & coefficients of a linear relation & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:nf]{page~\pageref*{def:nf}}}\\
+$\mathcal S_q$, $\cA^{(q)}$, $q$ (prime), $n_q$, $P_q$ & strings with the entries of elements of $\mathcal S$ reduced modulo $q$; their algebra; prime divisor of a squarefree $d$; integer that is $1$ modulo $q$ and divisible by $d/q$; element of $\mathcal S$ with a given reduction modulo $q$ & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:Sq]{page~\pageref*{def:Sq}}}\\
+$X'_e$, $Z'_e$ & strings at the single site $e$ with entries $S_e(e)$ and $\lambda(e)$ & \mbox{\hyperref[sec:qudit]{Section~\ref*{sec:qudit}}}; \mbox{\hyperref[def:primed]{page~\pageref*{def:primed}}}\\
+$r(e)$ & range of $\alpha$ at the edge $e$, the least radius with distance less than $1$ & \mbox{\hyperref[sec:open]{Section~\ref*{sec:open}}}; \mbox{\hyperref[op:range]{page~\pageref*{op:range}}}\\
+$\Gamma'$ & second locally finite graph on $E$ & \mbox{\hyperref[sec:open]{Section~\ref*{sec:open}}}; \mbox{\hyperref[op:equiv]{page~\pageref*{op:equiv}}}\\
+\end{longtable}}
+\end{document}

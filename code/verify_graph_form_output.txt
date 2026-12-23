@@ -1,0 +1,6 @@
+p=2: 60 random maximal commuting sets on at most 8 sites, all brought to graph form; 76 sites had one excluded line
+p=3: 60 random maximal commuting sets on at most 8 sites, all brought to graph form; 85 sites had one excluded line
+p=5: 60 random maximal commuting sets on at most 8 sites, all brought to graph form; 66 sites had one excluded line
+sliding XYZ generators: graph form on sites 0..15; largest generator has 11 sites; 0 excluded lines
+toric code: the 12 edges of a 2 x 2 block treated, 32 edges assigned, 19 of them to T, T has no cycle; 0 excluded choices
+all checks passed

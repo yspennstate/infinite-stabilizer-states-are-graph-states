@@ -1,0 +1,2 @@
+25 random invertible matrices of size 48: each a product of two block diagonal matrices, 491 blocks each a product of two symmetric matrices, nine layers give the symplectic map
+all checks passed

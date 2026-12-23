@@ -1,0 +1,2 @@
+1444 faces: the first has only g_1 outside the spiral, the j-th has exactly g_(j-1) and g_j
+all checks passed

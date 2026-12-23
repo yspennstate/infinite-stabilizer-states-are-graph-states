@@ -1,0 +1,5 @@
+d=6: 25 random maximal commuting sets on at most 6 sites, all brought to graph form
+d=10: 25 random maximal commuting sets on at most 6 sites, all brought to graph form
+d=15: 25 random maximal commuting sets on at most 6 sites, all brought to graph form
+d=30: 25 random maximal commuting sets on at most 6 sites, all brought to graph form
+all checks passed

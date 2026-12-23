@@ -1,0 +1,945 @@
+{
+  "labels": {
+    "cor:local": [
+      "22",
+      "17",
+      "theorem.22"
+    ],
+    "def:AM": [
+      "8",
+      "17",
+      "section*.72"
+    ],
+    "def:B": [
+      "3",
+      "8",
+      "section*.41"
+    ],
+    "def:ED": [
+      "10",
+      "7",
+      "section*.37"
+    ],
+    "def:GammaT": [
+      "7",
+      "16",
+      "section*.66"
+    ],
+    "def:H": [
+      "22",
+      "18",
+      "section*.77"
+    ],
+    "def:KL": [
+      "2",
+      "6",
+      "section*.30"
+    ],
+    "def:Lprime": [
+      "5",
+      "13",
+      "section*.54"
+    ],
+    "def:N": [
+      "20",
+      "16",
+      "section*.67"
+    ],
+    "def:Nset": [
+      "1",
+      "2",
+      "section*.12"
+    ],
+    "def:PP": [
+      "2",
+      "6",
+      "section*.32"
+    ],
+    "def:PQq": [
+      "9",
+      "19",
+      "section*.86"
+    ],
+    "def:Phi": [
+      "8",
+      "17",
+      "section*.75"
+    ],
+    "def:Pi": [
+      "24",
+      "20",
+      "section*.88"
+    ],
+    "def:Rm": [
+      "6",
+      "14",
+      "section*.59"
+    ],
+    "def:Rq": [
+      "25",
+      "20",
+      "section*.90"
+    ],
+    "def:Sq": [
+      "9",
+      "21",
+      "section*.94"
+    ],
+    "def:Wk": [
+      "14",
+      "10",
+      "section*.44"
+    ],
+    "def:XYk": [
+      "4",
+      "10",
+      "section*.47"
+    ],
+    "def:XZ": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "def:YY": [
+      "6",
+      "15",
+      "section*.65"
+    ],
+    "def:aT": [
+      "4",
+      "4",
+      "section*.21"
+    ],
+    "def:adm": [
+      "3",
+      "8",
+      "section*.39"
+    ],
+    "def:algebra": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "def:alpha": [
+      "6",
+      "5",
+      "section*.23"
+    ],
+    "def:alphaF": [
+      "2",
+      "6",
+      "section*.35"
+    ],
+    "def:ball": [
+      "8",
+      "17",
+      "section*.76"
+    ],
+    "def:beta": [
+      "7",
+      "16",
+      "section*.68"
+    ],
+    "def:clifford": [
+      "1",
+      "2",
+      "section*.7"
+    ],
+    "def:closed": [
+      "9",
+      "19",
+      "section*.84"
+    ],
+    "def:cut": [
+      "5",
+      "12",
+      "section*.50"
+    ],
+    "def:delta": [
+      "4",
+      "11",
+      "section*.48"
+    ],
+    "def:diagonal": [
+      "1",
+      "3",
+      "section*.19"
+    ],
+    "def:dist": [
+      "1",
+      "5",
+      "section*.25"
+    ],
+    "def:e0": [
+      "9",
+      "21",
+      "section*.96"
+    ],
+    "def:ek": [
+      "6",
+      "14",
+      "section*.60"
+    ],
+    "def:ellf": [
+      "3",
+      "8",
+      "section*.40"
+    ],
+    "def:end": [
+      "1",
+      "4",
+      "section*.22"
+    ],
+    "def:eprime": [
+      "2",
+      "7",
+      "section*.36"
+    ],
+    "def:escape": [
+      "1",
+      "5",
+      "section*.24"
+    ],
+    "def:ev": [
+      "16",
+      "12",
+      "section*.51"
+    ],
+    "def:even": [
+      "1",
+      "3",
+      "section*.17"
+    ],
+    "def:face": [
+      "1",
+      "3",
+      "section*.18"
+    ],
+    "def:faces": [
+      "6",
+      "14",
+      "section*.61"
+    ],
+    "def:finmat": [
+      "4",
+      "9",
+      "section*.42"
+    ],
+    "def:form": [
+      "4",
+      "10",
+      "section*.45"
+    ],
+    "def:formd": [
+      "9",
+      "20",
+      "section*.92"
+    ],
+    "def:gates": [
+      "1",
+      "2",
+      "section*.9"
+    ],
+    "def:graph": [
+      "1",
+      "3",
+      "section*.15"
+    ],
+    "def:graphstate": [
+      "1",
+      "2",
+      "section*.10"
+    ],
+    "def:h": [
+      "8",
+      "18",
+      "section*.79"
+    ],
+    "def:iunit": [
+      "2",
+      "6",
+      "section*.33"
+    ],
+    "def:kG": [
+      "3",
+      "2",
+      "section*.13"
+    ],
+    "def:lattice": [
+      "6",
+      "13",
+      "section*.55"
+    ],
+    "def:layers": [
+      "6",
+      "14",
+      "section*.62"
+    ],
+    "def:local": [
+      "1",
+      "2",
+      "section*.8"
+    ],
+    "def:maxcomm": [
+      "1",
+      "1",
+      "section*.5"
+    ],
+    "def:nf": [
+      "9",
+      "20",
+      "section*.93"
+    ],
+    "def:omega0": [
+      "21",
+      "16",
+      "section*.69"
+    ],
+    "def:orient": [
+      "9",
+      "19",
+      "section*.83"
+    ],
+    "def:path": [
+      "8",
+      "17",
+      "section*.73"
+    ],
+    "def:phi01": [
+      "8",
+      "17",
+      "section*.71"
+    ],
+    "def:phistate": [
+      "10",
+      "7",
+      "section*.38"
+    ],
+    "def:pq": [
+      "25",
+      "20",
+      "section*.91"
+    ],
+    "def:primed": [
+      "9",
+      "21",
+      "section*.95"
+    ],
+    "def:primes": [
+      "4",
+      "11",
+      "section*.49"
+    ],
+    "def:qalg": [
+      "9",
+      "19",
+      "section*.81"
+    ],
+    "def:qexp": [
+      "9",
+      "19",
+      "section*.82"
+    ],
+    "def:qudit": [
+      "9",
+      "18",
+      "section*.80"
+    ],
+    "def:signedw": [
+      "9",
+      "20",
+      "section*.87"
+    ],
+    "def:signs": [
+      "9",
+      "19",
+      "section*.85"
+    ],
+    "def:sk": [
+      "8",
+      "17",
+      "section*.74"
+    ],
+    "def:spiral": [
+      "6",
+      "14",
+      "section*.58"
+    ],
+    "def:stab": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "def:star": [
+      "1",
+      "3",
+      "section*.16"
+    ],
+    "def:states": [
+      "8",
+      "17",
+      "section*.70"
+    ],
+    "def:string": [
+      "1",
+      "1",
+      "section*.4"
+    ],
+    "def:tm": [
+      "6",
+      "15",
+      "section*.64"
+    ],
+    "def:trace": [
+      "2",
+      "6",
+      "section*.34"
+    ],
+    "def:tree": [
+      "1",
+      "4",
+      "section*.20"
+    ],
+    "def:triangle": [
+      "2",
+      "6",
+      "section*.31"
+    ],
+    "def:ulat": [
+      "6",
+      "14",
+      "section*.63"
+    ],
+    "def:uloc": [
+      "8",
+      "18",
+      "section*.78"
+    ],
+    "def:uproof": [
+      "5",
+      "12",
+      "section*.53"
+    ],
+    "def:vk": [
+      "16",
+      "12",
+      "section*.52"
+    ],
+    "def:walk": [
+      "6",
+      "13",
+      "section*.56"
+    ],
+    "def:window": [
+      "4",
+      "10",
+      "section*.46"
+    ],
+    "eq:CD": [
+      "1.4",
+      "3",
+      "equation.1.4"
+    ],
+    "eq:D": [
+      "1.1",
+      "1",
+      "equation.1.1"
+    ],
+    "eq:UC": [
+      "1.5",
+      "4",
+      "equation.1.5"
+    ],
+    "eq:agree": [
+      "8.1",
+      "17",
+      "equation.8.1"
+    ],
+    "eq:delta": [
+      "4.5",
+      "11",
+      "equation.4.5"
+    ],
+    "eq:nine": [
+      "4.8",
+      "11",
+      "equation.4.8"
+    ],
+    "eq:qP": [
+      "9.4",
+      "19",
+      "equation.9.4"
+    ],
+    "eq:qstar": [
+      "9.2",
+      "19",
+      "equation.9.2"
+    ],
+    "eq:shear": [
+      "4.1",
+      "9",
+      "equation.4.1"
+    ],
+    "eq:wh": [
+      "4.6",
+      "11",
+      "equation.4.6"
+    ],
+    "lem:cliff": [
+      "9",
+      "7",
+      "theorem.9"
+    ],
+    "lem:ext": [
+      "8",
+      "6",
+      "theorem.8"
+    ],
+    "lem:lines": [
+      "11",
+      "7",
+      "theorem.11"
+    ],
+    "lem:shear": [
+      "13",
+      "9",
+      "theorem.13"
+    ],
+    "lem:two": [
+      "15",
+      "10",
+      "theorem.15"
+    ],
+    "op:equiv": [
+      "2",
+      "21",
+      "section*.97"
+    ],
+    "op:range": [
+      "3",
+      "22",
+      "section*.98"
+    ],
+    "prop:qudit": [
+      "23",
+      "19",
+      "theorem.23"
+    ],
+    "rem:ends": [
+      "18",
+      "15",
+      "theorem.18"
+    ],
+    "sec:circuit": [
+      "7",
+      "16",
+      "section.7"
+    ],
+    "sec:clifford": [
+      "4",
+      "9",
+      "section.4"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:lattice": [
+      "6",
+      "13",
+      "section.6"
+    ],
+    "sec:local": [
+      "8",
+      "16",
+      "section.8"
+    ],
+    "sec:open": [
+      "10",
+      "21",
+      "section.10"
+    ],
+    "sec:pauli": [
+      "2",
+      "6",
+      "section.2"
+    ],
+    "sec:proof": [
+      "5",
+      "12",
+      "section.5"
+    ],
+    "sec:qudit": [
+      "9",
+      "18",
+      "section.9"
+    ],
+    "sec:sets": [
+      "3",
+      "7",
+      "section.3"
+    ],
+    "thm:clifford": [
+      "3",
+      "2",
+      "theorem.3"
+    ]
+  },
+  "pdf": "366b32865bdb3ee1391ab96587d98a2c09a33538ce50c7e74795bfe5d9a320c9",
+  "review": {
+    "items": {
+      "70:A_u": {
+        "reason": "This is the star operator of the vertex u.",
+        "row": 18
+      },
+      "70:A_{v_0}": {
+        "reason": "This is the star operator at the first vertex of the spiral.",
+        "row": 18
+      },
+      "70:A_{v_k}": {
+        "reason": "This is the star operator at a vertex of the spiral.",
+        "row": 18
+      },
+      "70:C_{e'}": {
+        "reason": "This is the cycle closed by the second edge.",
+        "row": 24
+      },
+      "70:K^\\mathsfT": {
+        "reason": "This is the transpose of the indicator vector of K.",
+        "row": 56
+      },
+      "70:K_0": {
+        "reason": "This is the first exhausting set, which is empty.",
+        "row": 69
+      },
+      "70:M_d": {
+        "reason": "This is the matrix algebra with size d in place of two.",
+        "row": 2
+      },
+      "70:P_e^{c(e)}": {
+        "reason": "This is a power of the image of the clock matrix.",
+        "row": 98
+      },
+      "70:P_{e'}": {
+        "reason": "This is the prescribed image at the second site.",
+        "row": 35
+      },
+      "70:Q^{-1}": {
+        "reason": "This is the inverse of the symmetric matrix of the form.",
+        "row": 49
+      },
+      "70:Q_1^{-1}": {
+        "reason": "This is the inverse of the first of the four symmetric matrices.",
+        "row": 57
+      },
+      "70:Q_2^{-1}": {
+        "reason": "This is the inverse of the second symmetric matrix.",
+        "row": 48
+      },
+      "70:Q_3^{-1}": {
+        "reason": "This is the inverse of the third of the four symmetric matrices.",
+        "row": 57
+      },
+      "70:Q_4^{-1}": {
+        "reason": "This is the inverse of the last of the four symmetric matrices.",
+        "row": 57
+      },
+      "70:Q_{e'}": {
+        "reason": "This is the prescribed image at the second site.",
+        "row": 35
+      },
+      "70:W^{-1}": {
+        "reason": "This is the inverse of the matrix W.",
+        "row": 48
+      },
+      "70:W^{\\pm1}": {
+        "reason": "This stands for both the matrix W and its inverse.",
+        "row": 48
+      },
+      "70:X^a": {
+        "reason": "This is the product of powers of X with exponents a.",
+        "row": 92
+      },
+      "70:X^{a_e}": {
+        "reason": "This is the product of powers of X with exponents a_e.",
+        "row": 92
+      },
+      "70:X_\\deltaU": {
+        "reason": "This is X_K when K is the set of edges leaving U.",
+        "row": 5
+      },
+      "70:X_\\deltaY": {
+        "reason": "This is X_K for the edges leaving the component Y.",
+        "row": 5
+      },
+      "70:X_{K'}": {
+        "reason": "This is X_K for the second finite set of sites.",
+        "row": 5
+      },
+      "70:X_{\\deltaU_e}": {
+        "reason": "This is X_K for the edges leaving the finite side of e.",
+        "row": 5
+      },
+      "70:X_{e'}": {
+        "reason": "This is the shift matrix at the second site.",
+        "row": 91
+      },
+      "70:Z^{R_e}": {
+        "reason": "This is the product of powers of Z given by a row of R.",
+        "row": 92
+      },
+      "70:Z^{c_e}": {
+        "reason": "This is the product of powers of Z along the signed cycle.",
+        "row": 92
+      },
+      "70:Z_\\partialf": {
+        "reason": "This is Z_L for the four edges of a face.",
+        "row": 5
+      },
+      "70:Z_e^{-1}": {
+        "reason": "This is the inverse of the clock matrix at e.",
+        "row": 91
+      },
+      "70:Z_{C_e}": {
+        "reason": "This is Z_L when L is the cycle closed by e.",
+        "row": 5
+      },
+      "70:Z_{L'}": {
+        "reason": "This is Z_L for the second finite set of sites.",
+        "row": 5
+      },
+      "70:Z_{\\Gamma(e)}": {
+        "reason": "This is Z_L for the finite set of neighbours of e.",
+        "row": 5
+      },
+      "70:Z_{e'}": {
+        "reason": "This is the clock matrix at the second site.",
+        "row": 91
+      },
+      "70:\\Lambda_{m-1}": {
+        "reason": "This is the layer that precedes the layer with index m.",
+        "row": 69
+      },
+      "70:\\ZZ^2": {
+        "reason": "This is the lattice graph in dimension two.",
+        "row": 63
+      },
+      "70:\\aT^{-1}": {
+        "reason": "This is the inverse of the automorphism attached to T.",
+        "row": 25
+      },
+      "70:\\alpha^{-1}": {
+        "reason": "This is the inverse of the automorphism alpha.",
+        "row": 27
+      },
+      "70:\\cA_{B(e,r)}": {
+        "reason": "This is A_F for the finite set of edges near e.",
+        "row": 3
+      },
+      "70:\\cC_G^{(d)}": {
+        "reason": "The same algebra is written with its scripts in the other order.",
+        "row": 95
+      },
+      "70:\\cC_{\\ZZ^2}": {
+        "reason": "This is C_G when the graph G is the square lattice.",
+        "row": 20
+      },
+      "70:\\cC_{\\ZZ^n}": {
+        "reason": "This is C_G when the graph G is the lattice in dimension n.",
+        "row": 20
+      },
+      "70:\\cz_{\\Gamma_T}": {
+        "reason": "This is the graph layer of the graph attached to T.",
+        "row": 12
+      },
+      "70:\\delta^{-1}": {
+        "reason": "This is the inverse of the automorphism delta.",
+        "row": 53
+      },
+      "70:\\epsilon_1": {
+        "reason": "This is the first unit vector of the lattice.",
+        "row": 63
+      },
+      "70:\\epsilon_j": {
+        "reason": "This is a second unit vector of the lattice.",
+        "row": 63
+      },
+      "70:\\gamma^{-1}": {
+        "reason": "This is the inverse of the Clifford automorphism gamma.",
+        "row": 15
+      },
+      "70:\\hd_E": {
+        "reason": "This is h_J when J is the whole set of sites.",
+        "row": 11
+      },
+      "70:\\hd_N": {
+        "reason": "This is h_J when J is the set N.",
+        "row": 11
+      },
+      "70:\\kappa^{-1}": {
+        "reason": "This is the inverse of the qubit-local automorphism kappa.",
+        "row": 11
+      },
+      "70:\\lambda'": {
+        "reason": "This is a second possible value of the entry chosen at e.",
+        "row": 41
+      },
+      "70:\\mathcalV^{k+1}": {
+        "reason": "This is the complementary space with k raised by one.",
+        "row": 51
+      },
+      "70:\\mathcalV^{k-1}": {
+        "reason": "This is the complementary space with k lowered by one.",
+        "row": 51
+      },
+      "70:\\mathcalV_{k+1}": {
+        "reason": "This is the space of vectors V_k with k raised by one.",
+        "row": 51
+      },
+      "70:\\mathcalV_{k-1}": {
+        "reason": "This is the space of vectors V_k with k lowered by one.",
+        "row": 51
+      },
+      "70:\\mathsfT": {
+        "reason": "The superscript denotes the transpose of a matrix or vector.",
+        "row": 56
+      },
+      "70:\\sx": {
+        "reason": "The Pauli matrix is named here without its site.",
+        "row": 4
+      },
+      "70:\\sx_f": {
+        "reason": "This is the Pauli matrix at the site f.",
+        "row": 4
+      },
+      "70:\\sx_{e'}": {
+        "reason": "This is the Pauli matrix at the second site.",
+        "row": 4
+      },
+      "70:\\sz": {
+        "reason": "The Pauli matrix is named here without its site.",
+        "row": 4
+      },
+      "70:\\sz_f": {
+        "reason": "This is the Pauli matrix at the site f.",
+        "row": 4
+      },
+      "70:\\sz_{e'}": {
+        "reason": "This is the Pauli matrix at the second site.",
+        "row": 4
+      },
+      "70:\\sz_{e_k}": {
+        "reason": "This is the Pauli matrix at an edge of the spiral.",
+        "row": 4
+      },
+      "70:a'": {
+        "reason": "This is a second function of exponents.",
+        "row": 92
+      },
+      "70:c'": {
+        "reason": "Closed function left after subtracting signed cycles, or a second exponent.",
+        "row": 0
+      },
+      "70:c_{e'}": {
+        "reason": "This is the signed cycle closed by the second edge.",
+        "row": 96
+      },
+      "70:e_5": {
+        "reason": "This is the sixth edge on the square spiral.",
+        "row": 66
+      },
+      "70:e_{k-1}": {
+        "reason": "This is the preceding edge on the square spiral.",
+        "row": 66
+      },
+      "70:j": {
+        "reason": "A running index in lists, bound where it is used.",
+        "row": 0
+      },
+      "70:k^n": {
+        "reason": "This is the space of column vectors over the ground field.",
+        "row": 48
+      },
+      "70:m_{W_1}": {
+        "reason": "This is the map m_W for the first block diagonal factor.",
+        "row": 56
+      },
+      "70:n_1": {
+        "reason": "This is the end point of the first interval.",
+        "row": 51
+      },
+      "70:n_{k+1}": {
+        "reason": "This is the end point of the next interval.",
+        "row": 51
+      },
+      "70:n_{k-1}": {
+        "reason": "This is the end point of the preceding interval.",
+        "row": 51
+      },
+      "70:p^2": {
+        "reason": "This is the square of the prime p dividing d.",
+        "row": 103
+      },
+      "70:u_i": {
+        "reason": "This is a coordinate of the lattice point u.",
+        "row": 88
+      },
+      "70:u_{R'}": {
+        "reason": "This is the shear for a second symmetric matrix.",
+        "row": 46
+      },
+      "70:u_{R+R'}": {
+        "reason": "This is the shear for the sum of two symmetric matrices.",
+        "row": 46
+      },
+      "70:v_2": {
+        "reason": "This is the vertex of the square spiral with the index shown.",
+        "row": 66
+      },
+      "70:v_3": {
+        "reason": "This is the vertex of the square spiral with the index shown.",
+        "row": 66
+      },
+      "70:v_5": {
+        "reason": "This is the vertex of the square spiral with the index shown.",
+        "row": 66
+      },
+      "70:v_\\n": {
+        "reason": "This is a drawing label for a vertex of the spiral.",
+        "row": 66
+      },
+      "70:v_i": {
+        "reason": "This is the vertex of the square spiral with the index shown.",
+        "row": 66
+      },
+      "70:v_j": {
+        "reason": "This is the vertex of the square spiral with the index shown.",
+        "row": 66
+      },
+      "70:v_{(m-2)^2}": {
+        "reason": "This is the vertex of the square spiral with the index shown.",
+        "row": 66
+      },
+      "70:v_{m^2-1}": {
+        "reason": "This is the vertex of the square spiral with the index shown.",
+        "row": 66
+      },
+      "70:x": {
+        "reason": "A bound column vector in the bilinear form.",
+        "row": 0
+      },
+      "70:x^\\mathsfT": {
+        "reason": "This is the transpose of the column vector x.",
+        "row": 56
+      },
+      "70:y": {
+        "reason": "A bound column vector in the bilinear form.",
+        "row": 0
+      }
+    },
+    "source": "4e5d206091a587b75b7b270ec08b392ec5650fb00315ca4af4f6f5b490311339"
+  },
+  "source": "4e5d206091a587b75b7b270ec08b392ec5650fb00315ca4af4f6f5b490311339",
+  "version": "1.0"
+}
