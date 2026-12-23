@@ -20,3 +20,7 @@ translations.
 - `main.notation.json`: the notation table in machine-readable form.
 - `code/`: five scripts that check the constructions on finite examples in exact arithmetic, with their saved outputs.
   They use only the Python standard library, for example `python code/verify_graph_form.py`.
+
+## Archived copy
+
+Zenodo: https://doi.org/10.5281/zenodo.25556958
