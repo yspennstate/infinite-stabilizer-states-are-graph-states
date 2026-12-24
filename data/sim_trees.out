@@ -1,0 +1,15 @@
+supports and ranges computed twice for 4500 edges
+spiral done 20.0
+rings done 79.0
+nested done 80.1
+translations spiral 1.0 82.2
+translations rings 0.9835016835016835 84.0
+translations nested 0.4643097643097643 85.6
+spiral {'edges': 312, 'pairs': 389376, 'pairing_errors': 0, 'pairing_errors_control': 334, 'circuit_errors': 0, 'stars': 361, 'star_errors': 0, 'faces': 400, 'face_errors': 0}
+rings {'edges': 312, 'pairs': 389376, 'pairing_errors': 0, 'pairing_errors_control': 332, 'circuit_errors': 0, 'stars': 361, 'star_errors': 0, 'faces': 400, 'face_errors': 0}
+nested {'edges': 312, 'pairs': 389376, 'pairing_errors': 0, 'pairing_errors_control': 240, 'circuit_errors': 0, 'stars': 361, 'star_errors': 0, 'faces': 400, 'face_errors': 0}
+spiral bounds {'edges': 115680, 'above_2m': 0, 'below_c_minus_2': 0}
+spiral mean r by m [(1, 1.67), (2, 3.88), (3, 6.17), (4, 8.48), (6, 13.12), (8, 17.78), (10, 22.44), (13, 29.44), (16, 36.43), (20, 45.76), (25, 57.43), (30, 69.09), (35, 80.76), (40, 92.42), (50, 115.75), (60, 139.09), (70, 162.42), (80, 185.75), (95, 220.75), (110, 255.75), (121, 281.42)]
+rings mean r by m [(1, 1.17), (2, 2.83), (3, 4.46), (4, 6.56), (6, 9.26), (8, 13.51), (10, 16.74), (13, 20.6), (16, 25.69), (20, 30.82), (25, 37.94), (30, 45.63), (35, 54.39), (40, 62.86), (50, 78.77), (60, 94.64), (70, 107.86), (80, 126.01), (95, 147.23), (110, 172.1), (121, 189.16)]
+nested mean r by m [(1, 1.08), (2, 2.35), (3, 2.73), (4, 2.56), (6, 3.9), (8, 4.49), (10, 4.38), (13, 4.12), (16, 5.88), (20, 5.46), (25, 6.16), (30, 6.12), (35, 6.1), (40, 5.77), (50, 7.63), (60, 7.18), (70, 7.78), (80, 7.97), (95, 7.97), (110, 7.73), (121, 7.46)]
+all checks passed 85.8 s

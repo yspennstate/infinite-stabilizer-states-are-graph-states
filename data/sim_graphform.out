@@ -1,0 +1,25 @@
+6 2 mean degree 1.28 max 3 mean length 1.13 excluded 7 0.3
+6 4 mean degree 2.94 max 8 mean length 2.09 excluded 6 0.4
+6 8 mean degree 14.17 max 22 mean length 3.64 excluded 1 0.4
+6 16 mean degree 17.28 max 25 mean length 3.73 excluded 0 0.5
+8 2 mean degree 1.0 max 3 mean length 1.19 excluded 20 0.5
+8 4 mean degree 5.22 max 17 mean length 2.66 excluded 10 0.6
+8 8 mean degree 22.09 max 38 mean length 4.71 excluded 1 0.7
+8 16 mean degree 30.81 max 41 mean length 5.2 excluded 0 0.9
+12 2 mean degree 0.79 max 3 mean length 1.25 excluded 61 1.2
+12 4 mean degree 4.69 max 24 mean length 2.76 excluded 16 1.6
+12 8 mean degree 46.0 max 78 mean length 6.65 excluded 5 2.2
+12 16 mean degree 69.96 max 90 mean length 7.87 excluded 0 3.1
+16 2 mean degree 1.05 max 3 mean length 1.14 excluded 76 4.1
+16 4 mean degree 4.41 max 13 mean length 2.16 excluded 13 5.5
+16 8 mean degree 48.01 max 109 mean length 6.59 excluded 1 8.4
+16 16 mean degree 124.63 max 154 mean length 10.51 excluded 0 11.3
+20 2 mean degree 0.96 max 3 mean length 1.15 excluded 135 12.9
+20 4 mean degree 4.12 max 16 mean length 2.46 excluded 41 15.3
+20 8 mean degree 118.59 max 199 mean length 10.55 excluded 2 20.7
+20 16 mean degree 196.48 max 228 mean length 13.2 excluded 0 25.7
+24 2 mean degree 0.97 max 3 mean length 1.19 excluded 199 29.1
+24 4 mean degree 3.9 max 13 mean length 2.28 excluded 58 35.2
+24 8 mean degree 158.79 max 284 mean length 11.66 excluded 4 51.2
+24 16 mean degree 283.07 max 314 mean length 15.82 excluded 0 63.1
+all checks passed 104 states 63.1 s

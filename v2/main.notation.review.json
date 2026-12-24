@@ -1,0 +1,357 @@
+{
+ "source": "dd4d65842d4843bab3d7af299410a6ae1b435dcfaae0d6bdad175a5201a310e3",
+ "items": {
+  "70:Z_{\\Gamma(e)}": {
+   "row": 5,
+   "reason": "This is Z_L for the finite set of neighbours of e."
+  },
+  "70:\\hd_E": {
+   "row": 11,
+   "reason": "This is h_J when J is the whole set of sites."
+  },
+  "70:\\hd_N": {
+   "row": 11,
+   "reason": "This is h_J when J is the set N."
+  },
+  "70:\\ZZ^2": {
+   "row": 63,
+   "reason": "This is the lattice graph in dimension two."
+  },
+  "70:\\cC_{\\ZZ^2}": {
+   "row": 20,
+   "reason": "This is C_G when the graph G is the square lattice."
+  },
+  "70:Z_\\partialf": {
+   "row": 5,
+   "reason": "This is Z_L for the four edges of a face."
+  },
+  "70:Z_{C_e}": {
+   "row": 5,
+   "reason": "This is Z_L when L is the cycle closed by e."
+  },
+  "70:\\sx": {
+   "row": 4,
+   "reason": "The Pauli matrix is named here without its site."
+  },
+  "70:\\sz": {
+   "row": 4,
+   "reason": "The Pauli matrix is named here without its site."
+  },
+  "70:\\aT^{-1}": {
+   "row": 25,
+   "reason": "This is the inverse of the automorphism attached to T."
+  },
+  "70:\\sz_{e'}": {
+   "row": 4,
+   "reason": "This is the Pauli matrix at the second site."
+  },
+  "70:\\sz_{e+h}": {
+   "row": 4,
+   "reason": "This is the Pauli matrix at the site shifted by h."
+  },
+  "70:X_{K'}": {
+   "row": 5,
+   "reason": "This is X_K for the second finite set of sites."
+  },
+  "70:Z_{L'}": {
+   "row": 5,
+   "reason": "This is Z_L for the second finite set of sites."
+  },
+  "70:\\sx_{e'}": {
+   "row": 4,
+   "reason": "This is the Pauli matrix at the second site."
+  },
+  "70:\\gamma^{-1}": {
+   "row": 15,
+   "reason": "This is the inverse of the Clifford automorphism gamma."
+  },
+  "70:\\lambda'": {
+   "row": 41,
+   "reason": "This is a second possible value of the entry chosen at e."
+  },
+  "70:\\sx_f": {
+   "row": 4,
+   "reason": "This is the Pauli matrix at the site f."
+  },
+  "70:\\sz_f": {
+   "row": 4,
+   "reason": "This is the Pauli matrix at the site f."
+  },
+  "70:\\kappa^{-1}": {
+   "row": 11,
+   "reason": "This is the inverse of the qubit-local automorphism kappa."
+  },
+  "70:X_\\deltaU": {
+   "row": 5,
+   "reason": "This is X_K when K is the set of edges leaving U."
+  },
+  "70:j": {
+   "row": 0,
+   "reason": "A running index in lists, bound where it is used."
+  },
+  "70:u_{R'}": {
+   "row": 46,
+   "reason": "This is the shear for a second symmetric matrix."
+  },
+  "70:u_{R+R'}": {
+   "row": 46,
+   "reason": "This is the shear for the sum of two symmetric matrices."
+  },
+  "70:Q_2^{-1}": {
+   "row": 48,
+   "reason": "This is the inverse of the second symmetric matrix."
+  },
+  "70:k^n": {
+   "row": 48,
+   "reason": "This is the space of column vectors over the ground field."
+  },
+  "70:x": {
+   "row": 0,
+   "reason": "A bound column vector in the bilinear form."
+  },
+  "70:y": {
+   "row": 0,
+   "reason": "A bound column vector in the bilinear form."
+  },
+  "70:x^\\mathsfT": {
+   "row": 56,
+   "reason": "This is the transpose of the column vector x."
+  },
+  "70:\\mathsfT": {
+   "row": 56,
+   "reason": "The superscript denotes the transpose of a matrix or vector."
+  },
+  "70:Q^{-1}": {
+   "row": 49,
+   "reason": "This is the inverse of the symmetric matrix of the form."
+  },
+  "70:n_1": {
+   "row": 51,
+   "reason": "This is the end point of the first interval."
+  },
+  "70:W^{-1}": {
+   "row": 48,
+   "reason": "This is the inverse of the matrix W."
+  },
+  "70:n_{k+1}": {
+   "row": 51,
+   "reason": "This is the end point of the next interval."
+  },
+  "70:W^{\\pm1}": {
+   "row": 48,
+   "reason": "This stands for both the matrix W and its inverse."
+  },
+  "70:\\mathcalV_{k+1}": {
+   "row": 51,
+   "reason": "This is the space of vectors V_k with k raised by one."
+  },
+  "70:\\mathcalV^{k+1}": {
+   "row": 51,
+   "reason": "This is the complementary space with k raised by one."
+  },
+  "70:\\mathcalV_{k-1}": {
+   "row": 51,
+   "reason": "This is the space of vectors V_k with k lowered by one."
+  },
+  "70:\\mathcalV^{k-1}": {
+   "row": 51,
+   "reason": "This is the complementary space with k lowered by one."
+  },
+  "70:n_{k-1}": {
+   "row": 51,
+   "reason": "This is the end point of the preceding interval."
+  },
+  "70:\\alpha^{-1}": {
+   "row": 27,
+   "reason": "This is the inverse of the automorphism alpha."
+  },
+  "70:\\delta^{-1}": {
+   "row": 53,
+   "reason": "This is the inverse of the automorphism delta."
+  },
+  "70:K^\\mathsfT": {
+   "row": 56,
+   "reason": "This is the transpose of the indicator vector of K."
+  },
+  "70:Q_4^{-1}": {
+   "row": 57,
+   "reason": "This is the inverse of the last of the four symmetric matrices."
+  },
+  "70:Q_1^{-1}": {
+   "row": 57,
+   "reason": "This is the inverse of the first of the four symmetric matrices."
+  },
+  "70:m_{W_1}": {
+   "row": 56,
+   "reason": "This is the map m_W for the first block diagonal factor."
+  },
+  "70:Q_3^{-1}": {
+   "row": 57,
+   "reason": "This is the inverse of the third of the four symmetric matrices."
+  },
+  "70:X_{\\deltaU_e}": {
+   "row": 5,
+   "reason": "This is X_K for the edges leaving the finite side of e."
+  },
+  "70:C_{e'}": {
+   "row": 24,
+   "reason": "This is the cycle closed by the second edge."
+  },
+  "70:P_{e'}": {
+   "row": 35,
+   "reason": "This is the prescribed image at the second site."
+  },
+  "70:Q_{e'}": {
+   "row": 35,
+   "reason": "This is the prescribed image at the second site."
+  },
+  "70:A_u": {
+   "row": 18,
+   "reason": "This is the star operator of the vertex u."
+  },
+  "70:\\epsilon_1": {
+   "row": 63,
+   "reason": "This is the first unit vector of the lattice."
+  },
+  "70:\\epsilon_j": {
+   "row": 63,
+   "reason": "This is a second unit vector of the lattice."
+  },
+  "70:\\cC_{\\ZZ^n}": {
+   "row": 20,
+   "reason": "This is C_G when the graph G is the lattice in dimension n."
+  },
+  "70:v_2": {
+   "row": 66,
+   "reason": "This is the vertex of the square spiral with the index shown."
+  },
+  "70:v_{m^2-1}": {
+   "row": 66,
+   "reason": "This is the vertex of the square spiral with the index shown."
+  },
+  "70:\\sz_{e_k}": {
+   "row": 4,
+   "reason": "This is the Pauli matrix at an edge of the spiral."
+  },
+  "70:A_{v_0}": {
+   "row": 18,
+   "reason": "This is the star operator at the first vertex of the spiral."
+  },
+  "70:A_{v_k}": {
+   "row": 18,
+   "reason": "This is the star operator at a vertex of the spiral."
+  },
+  "70:e_{k-1}": {
+   "row": 66,
+   "reason": "This is the preceding edge on the square spiral."
+  },
+  "70:v_i": {
+   "row": 66,
+   "reason": "This is the vertex of the square spiral with the index shown."
+  },
+  "70:v_j": {
+   "row": 66,
+   "reason": "This is the vertex of the square spiral with the index shown."
+  },
+  "70:v_3": {
+   "row": 66,
+   "reason": "This is the vertex of the square spiral with the index shown."
+  },
+  "70:v_{(m-2)^2}": {
+   "row": 66,
+   "reason": "This is the vertex of the square spiral with the index shown."
+  },
+  "70:v_\\n": {
+   "row": 66,
+   "reason": "This is a drawing label for a vertex of the spiral."
+  },
+  "70:e_5": {
+   "row": 66,
+   "reason": "This is the sixth edge on the square spiral."
+  },
+  "70:v_5": {
+   "row": 66,
+   "reason": "This is the vertex of the square spiral with the index shown."
+  },
+  "70:K_0": {
+   "row": 69,
+   "reason": "This is the first exhausting set, which is empty."
+  },
+  "70:\\Lambda_{m-1}": {
+   "row": 69,
+   "reason": "This is the layer that precedes the layer with index m."
+  },
+  "70:X_\\deltaY": {
+   "row": 5,
+   "reason": "This is X_K for the edges leaving the component Y."
+  },
+  "70:\\cz_{\\Gamma_T}": {
+   "row": 12,
+   "reason": "This is the graph layer of the graph attached to T."
+  },
+  "70:\\cA_{B(e,r)}": {
+   "row": 3,
+   "reason": "This is A_F for the finite set of edges near e."
+  },
+  "70:u_i": {
+   "row": 88,
+   "reason": "This is a coordinate of the lattice point u."
+  },
+  "70:M_d": {
+   "row": 2,
+   "reason": "This is the matrix algebra with size d in place of two."
+  },
+  "70:X^a": {
+   "row": 92,
+   "reason": "This is the product of powers of X with exponents a."
+  },
+  "70:\\cC_G^{(d)}": {
+   "row": 95,
+   "reason": "The same algebra is written with its scripts in the other order."
+  },
+  "70:Z_e^{-1}": {
+   "row": 91,
+   "reason": "This is the inverse of the clock matrix at e."
+  },
+  "70:Z^{c_e}": {
+   "row": 92,
+   "reason": "This is the product of powers of Z along the signed cycle."
+  },
+  "70:X^{a_e}": {
+   "row": 92,
+   "reason": "This is the product of powers of X with exponents a_e."
+  },
+  "70:X_{e'}": {
+   "row": 91,
+   "reason": "This is the shift matrix at the second site."
+  },
+  "70:Z_{e'}": {
+   "row": 91,
+   "reason": "This is the clock matrix at the second site."
+  },
+  "70:c_{e'}": {
+   "row": 96,
+   "reason": "This is the signed cycle closed by the second edge."
+  },
+  "70:P_e^{c(e)}": {
+   "row": 98,
+   "reason": "This is a power of the image of the clock matrix."
+  },
+  "70:c'": {
+   "row": 0,
+   "reason": "Closed function left after subtracting signed cycles, or a second exponent."
+  },
+  "70:Z^{R_e}": {
+   "row": 92,
+   "reason": "This is the product of powers of Z given by a row of R."
+  },
+  "70:p^2": {
+   "row": 103,
+   "reason": "This is the square of the prime p dividing d."
+  },
+  "70:a'": {
+   "row": 92,
+   "reason": "This is a second function of exponents."
+  }
+ }
+}

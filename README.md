@@ -15,8 +15,11 @@ translations.
 
 ## Files
 
-- `main.pdf`: the paper (30 pages), ending with a linked table of notation.
-- `main.tex`, `glyphtounicode.tex`: LaTeX source.
+- `main-v2.pdf`, `main-v2.tex`: the current edition (37 pages), with a section of computations and figures and a linked
+  table of notation; `main-v2.notation.json` is that table in machine-readable form.
+- `data/`, `figs/`: the saved outputs and figures of the computations; `code/README.md` says which program writes which.
+- `main.pdf`, `main.tex`: the first edition (30 pages).
+- `glyphtounicode.tex`: used by the LaTeX sources.
 - `main.notation.json`: the notation table in machine-readable form.
 - `code/`: five scripts that check the constructions on finite examples in exact arithmetic, with their saved outputs.
   They use only the Python standard library, for example `python code/verify_graph_form.py`.
