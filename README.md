@@ -26,4 +26,4 @@ translations.
 
 ## Archived copy
 
-Zenodo: https://doi.org/10.5281/zenodo.25556958
+Zenodo (current edition): https://doi.org/10.5281/zenodo.25595402
